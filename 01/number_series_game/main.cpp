@@ -12,12 +12,15 @@ int main()
     int vuoro = 1;
 
     while (vuoro <= number) {
-        if (vuoro % 3 == 0){
+        if (vuoro % 3 == 0 and vuoro % 7 == 0){
+            std::cout<<"zip boing" << std::endl;
+        }else if (vuoro % 3 == 0){
             std::cout<<"zip" << std::endl;
+        }else if (vuoro % 7 == 0){
+            std::cout<<"boing"<<std::endl;
+        }else {std::cout << vuoro << std::endl;
         }
-        else{std::cout << vuoro << std::endl;
-        }
-        vuoro += 1;
+        vuoro += 1;  // Kasvatetaan vuoronumeroa
          }
 
 
