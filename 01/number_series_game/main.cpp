@@ -12,8 +12,11 @@ int main()
     int vuoro = 1;
 
     while (vuoro <= number) {
-           std::cout << vuoro << std::endl;
-
+        if (vuoro % 3 == 0){
+            std::cout<<"zip" << std::endl;
+        }
+        else{std::cout << vuoro << std::endl;
+        }
         vuoro += 1;
          }
 
