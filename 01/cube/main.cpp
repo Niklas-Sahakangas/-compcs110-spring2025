@@ -16,7 +16,7 @@ int main()
     if (kuutio < 0){
         cout << "Error! The cube of " << syote << " is not " << kuutio << "." << endl;
     } else {
-        cout << "The cube of " << syote << " is " << kuutio << endl;
+        cout << "The cube of " << syote << " is " << kuutio << "." << endl;
     }
     return 0;
 }
