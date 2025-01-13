@@ -19,6 +19,7 @@ int main()
 
     if (syote1.length() < 26){
         cout << "Error! The encryption key must contain 26 characters." << endl;
+        return EXIT_FAILURE;
 
     }
 
@@ -31,11 +32,11 @@ int main()
         size_t tarkastettu1 = count(syote1.begin(), syote1.end(), c);
         if (tarkastettu == string::npos or tarkastettu1 > 1){
             cout << "Error! The encryption key must contain all alphabets a-z." << endl;
-
+            return EXIT_FAILURE;
         }
         if (!islower(c)){
             cout << "Error! The encryption key must contain only lower case characters." << endl;
-
+            return EXIT_FAILURE;
         }
     }
 
