@@ -1,7 +1,7 @@
 #include <iostream>
 #include<string>
 #include <cctype>
-
+#include <algorithm>
 
 
 using namespace std;
@@ -18,7 +18,7 @@ int main()
     // Tarkastetaan, että syöte on vähintään 26 merkkiä pitkä
 
     if (syote1.length() < 26){
-        cout << "Error! The encryption key must contain 26 characters.";
+        cout << "Error! The encryption key must contain 26 characters." << endl;
         return 0;
     }
 
@@ -28,12 +28,13 @@ int main()
 
     for (char c : syote1){
         size_t tarkastettu = oikea.find(c);
-        if (tarkastettu == string::npos){
-            cout << "Error! The encryption key must contain all alphabets a-z." << c;
+        size_t tarkastettu1 = count(syote1.begin(), syote1.end(), c);
+        if (tarkastettu == string::npos or tarkastettu1 > 1){
+            cout << "Error! The encryption key must contain all alphabets a-z." << endl;
             return 0;
         }
         if (!islower(c)){
-            cout << "Error! The encryption key must contain only lower case characters.";
+            cout << "Error! The encryption key must contain only lower case characters." << endl;
             return 0;
         }
     }
