@@ -1,9 +1,62 @@
 #include <iostream>
+#include<string>
+#include <cctype>
+
+
 
 using namespace std;
 
 int main()
 {
-    cout << "Hello World!" << endl;
+
+    string syote1 = "";
+    cout << "Enter the encryption key: ";
+    cin >> syote1;
+
+    string oikea = "abcdefghijklmnopqrstuvwxyz";
+
+    // Tarkastetaan, että syöte on vähintään 26 merkkiä pitkä
+
+    if (syote1.length() < 26){
+        cout << "Error! The encryption key must contain 26 characters.";
+        return 0;
+    }
+
+
+    // Tarkastetaan onko merkkijonossa vääriä merkkejä tai onko siinä isoja kirjaimia.
+
+
+    for (char c : syote1){
+        size_t tarkastettu = oikea.find(c);
+        if (tarkastettu == string::npos){
+            cout << "Error! The encryption key must contain all alphabets a-z." << c;
+            return 0;
+        }
+        if (!islower(c)){
+            cout << "Error! The encryption key must contain only lower case characters.";
+            return 0;
+        }
+    }
+
+    // Kysytään teksti joka kryptataan.
+
+    string syote2 = "";
+    cout << "Enter the text to be encrypted: ";
+    cin >> syote2;
+
+    string salattu = ""; //Muuttuja johon tallennetaan salattu teksti.
+
+    // suoritetaan salaus for lauseella, jossa tarkastellaan toista syötettä
+    for (char r : syote2){
+       size_t indeksi = oikea.find(r);
+        if (indeksi != string::npos){
+            salattu += syote1[indeksi];
+        } else{
+            salattu += r;
+        }
+        }
+
+    cout << "Encrypted text: " << salattu << endl;
+
     return 0;
 }
