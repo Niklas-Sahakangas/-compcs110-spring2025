@@ -26,10 +26,11 @@ int main()
         return 0;
     } else {
 
-    cout << "Found at ";
+    cout << "Found at " << samat;
+    samat = syote1.find(syote2, samat + 1);
 
     while (samat != string::npos){
-        cout << samat << ",";
+        cout << ", " << samat;
         samat = syote1.find(syote2, samat + 1);
         }
 
