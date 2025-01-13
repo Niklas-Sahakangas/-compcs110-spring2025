@@ -19,18 +19,21 @@ int main()
 
     size_t samat = syote1.find(syote2);
 
-    while(samat != string::npos){
-        size_t samat = syote1.find(syote2, samat + 1);
-    }
 
-
-    if (samat == 0){
+    // Tarkastetaan löytyykö merkkijonosta syote1 ollenkaan etsittyä syote2 merkkijonoa.
+    if (samat == string::npos){
         cout << "Not found" << endl;
+        return 0;
     } else {
-        cout << "Found at " << samat << endl;
+
+    cout << "Found at ";
+
+    while (samat != string::npos){
+        cout << samat << ",";
+        samat = syote1.find(syote2, samat + 1);
+        }
+
     }
-
-
 
 
     return 0;
