@@ -6,7 +6,25 @@ using namespace std;
 
 void produce_random_numbers(unsigned int lower, unsigned int upper)
 {
-    // Implement your function here
+    int seed_value = 0;
+    cout << "Enter a seed value: ";
+    cin >> seed_value;
+
+    default_random_engine gen(seed_value);
+    uniform_int_distribution<int>distr(lower, upper);
+    bool continue_loop = true;
+
+    while (continue_loop != false){
+        cout << "\n";
+        std::cout << "Your drawn random number is " << distr(gen) << endl;
+        string input;
+        cout << "Press q to quit or any other key to continue: ";
+        cin >> input;
+
+        if (input == "q"){
+            continue_loop = false;
+        }
+    }
 }
 
 int main()
