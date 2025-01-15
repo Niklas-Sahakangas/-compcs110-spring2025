@@ -21,7 +21,7 @@ int main()
     }
 
     if (kokonaismaara < numeroiden_maara){
-        cout << "The maximum number of drawn balls is the total amount of balls.." << endl;
+        cout << "The maximum number of drawn balls is the total amount of balls." << endl;
         return EXIT_FAILURE;
     }
 
@@ -45,7 +45,7 @@ int main()
 
     unsigned long int laskettu_todennakoisyys = kokonaismaaran_tekijat/((erotuksen_tekijat)*numeroiden_tekijat);
 
-    cout << "The probability of guessing all " << 4 << " balls correctly is 1/" << laskettu_todennakoisyys << endl;
+    cout << "The probability of guessing all " << numeroiden_maara << " balls correctly is 1/" << laskettu_todennakoisyys << endl;
 
     return EXIT_SUCCESS;
 }
