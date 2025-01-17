@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
 
 using namespace std;
 
@@ -27,9 +28,20 @@ string tiedoston_luku(string input_file){
 
 void tiedoston_kirjoitus(string output_file, string sisalto){
 
+    // Funktiossa avataan kirjoitettava tiedosto ja while loopin avulla kirjoitetaan riveittäin sisalto muuttujan tiedot
+    // Jokaisen rivin alkuun lisätään myös rivin numero
+
     ofstream tiedosto_olio1(output_file);
 
-    tiedosto_olio1 << sisalto; // Kirjoitetaan koko sisältö tiedostoon
+
+    stringstream tiedoston_rivi(sisalto);
+    string rivi;
+    int rivinumero = 1;
+
+    while(getline(tiedoston_rivi, rivi)){
+    tiedosto_olio1 << rivinumero << " " << rivi <<endl;
+    rivinumero += 1;
+    }
     tiedosto_olio1.close();
 }
 
