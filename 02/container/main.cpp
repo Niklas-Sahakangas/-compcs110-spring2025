@@ -66,7 +66,7 @@ bool is_geometric_series(const std::vector<int>& ints){
 
     int tekija = ints.at(1)/ints.at(0);
     if (tekija != 0){
-    for(size_t i = 0; i < ints.size()-1; ++i){
+    for(size_t i = 0; i <= ints.size()-1; ++i){
         int tekija2 = ints.at(i+1)/ints.at(i);
         if (tekija2 != tekija){
             return false;
@@ -78,7 +78,7 @@ bool is_geometric_series(const std::vector<int>& ints){
 
 void triple_integers(std::vector<int>& ints){
 
-    for(size_t i=0; i<=ints.size(); ++i){
+    for(size_t i=0; i< ints.size(); ++i){
         ints.at(i) *= 3;
     }
 }
