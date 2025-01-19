@@ -17,13 +17,13 @@ void print_integers(const std::vector< int >& ints)
 void read_integers(std::vector< int >& ints, int count)
 {
     int new_integer = 0;
-    for(int i = 0; i <= count; ++i) {
+    for(int i = 0; i < count; ++i) {
         std::cin >> new_integer;
         ints.push_back(new_integer);
     }
 }
 
-bool same_values(std::vector<int>& ints){
+bool same_values(const std::vector<int>& ints){
 
     int first_value = ints.at(0);
 
@@ -35,7 +35,7 @@ bool same_values(std::vector<int>& ints){
     return true;
 }
 
-bool is_ordered_non_strict_ascending(std::vector <int>& ints){
+bool is_ordered_non_strict_ascending(const std::vector<int>& ints){
 
     for (size_t i = 0; i < ints.size()-1; ++i){
 
@@ -48,11 +48,11 @@ bool is_ordered_non_strict_ascending(std::vector <int>& ints){
 
 }
 
-bool is_arithmetic_series(std::vector<int>& ints){
+bool is_arithmetic_series(const std::vector<int>& ints){
 
     int erotus = ints.at(1) - ints.at(0);
 
-    for (size_t i=0; i <= ints.size()-1; ++i){
+    for (size_t i=0; i < ints.size()-1; ++i){
 
         if (ints.at(i+1)-ints.at(i) != erotus){
             return false;
@@ -62,11 +62,11 @@ bool is_arithmetic_series(std::vector<int>& ints){
     return true;
 }
 
-bool is_geometric_series(std::vector<int>& ints){
+bool is_geometric_series(const std::vector<int>& ints){
 
     int tekija = ints.at(1)/ints.at(0);
     if (tekija != 0){
-    for(size_t i = 0; i <= ints.size()-1; ++i){
+    for(size_t i = 0; i < ints.size()-1; ++i){
         int tekija2 = ints.at(i+1)/ints.at(i);
         if (tekija2 != tekija){
             return false;
