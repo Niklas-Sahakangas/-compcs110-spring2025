@@ -17,30 +17,29 @@ void print_integers(const std::vector< int >& ints)
 void read_integers(std::vector< int >& ints, int count)
 {
     int new_integer = 0;
-    for(int i = 0; i < count; ++i) {
+    for(int i = 0; i <= count; ++i) {
         std::cin >> new_integer;
         ints.push_back(new_integer);
     }
 }
 
-// Reads
-bool same_values(std::vector<int>ints){
+bool same_values(std::vector<int>& ints){
 
     int first_value = ints.at(0);
 
     for(int vektorin_alkio : ints){
 
-    if (ints.at(vektorin_alkio)  != first_value)
-        return false;
+        if (vektorin_alkio  != first_value)
+            return false;
     }
     return true;
 }
 
-bool is_ordered_non_strict_ascending(std::vector<int>ints){
+bool is_ordered_non_strict_ascending(std::vector <int>& ints){
 
-    for(int vektorin_ensimmainen : ints){
+    for (size_t i = 0; i < ints.size()-1; ++i){
 
-        if (vektorin_ensimmainen > ints.at(vektorin_ensimmainen + 1)){
+        if (ints.at(i) > ints.at(i + 1)){
             return false;
         }
     }
@@ -49,15 +48,13 @@ bool is_ordered_non_strict_ascending(std::vector<int>ints){
 
 }
 
-bool is_arithmetic_series(std::vector<int>ints){
+bool is_arithmetic_series(std::vector<int>& ints){
 
     int erotus = ints.at(1) - ints.at(0);
 
-    for (int i=0; i <= ints.size(); ++i){
+    for (size_t i=0; i <= ints.size()-1; ++i){
 
-        if (ints.at(i+1)-ints.at(i) == erotus){
-            continue;
-        } else{
+        if (ints.at(i+1)-ints.at(i) != erotus){
             return false;
         }
     }
@@ -65,10 +62,24 @@ bool is_arithmetic_series(std::vector<int>ints){
     return true;
 }
 
-void triple_integers(std::vector<int>&ints){
+bool is_geometric_series(std::vector<int>& ints){
 
-    for(auto vektorin_indeksi : ints){
-        ints.at(vektorin_indeksi) = vektorin_indeksi * 3;
+    int tekija = ints.at(1)/ints.at(0);
+    if (tekija != 0){
+    for(size_t i = 0; i <= ints.size()-1; ++i){
+        int tekija2 = ints.at(i+1)/ints.at(i);
+        if (tekija2 != tekija){
+            return false;
+        }
+    }
+    }
+    return true;
+}
+
+void triple_integers(std::vector<int>& ints){
+
+    for(size_t i=0; i<=ints.size(); ++i){
+        ints.at(i) *= 3;
     }
 }
 
@@ -105,11 +116,11 @@ int main()
         std::cout << "The integers do not form an arithmetic series" << std::endl;
     }
 
-    //if(is_geometric_series(integers)) {
-    //    std::cout << "The integers form a geometric series" << std::endl;
-    //} else {
-    //    std::cout << "The integers do not form a geometric series" << std::endl;
-    //}
+    if(is_geometric_series(integers)) {
+        std::cout << "The integers form a geometric series" << std::endl;
+    } else {
+        std::cout << "The integers do not form a geometric series" << std::endl;
+    }
 
     triple_integers(integers);
     std::cout << "Tripled values: ";
