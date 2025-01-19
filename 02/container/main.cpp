@@ -62,23 +62,27 @@ bool is_arithmetic_series(const std::vector<int>& ints){
     return true;
 }
 
-bool is_geometric_series(const std::vector<int>& ints){
+bool is_geometric_series(const std::vector<int>& ints) {
+    if (ints.size() < 2) {
+        return true;
+    }
 
-    int tekija = ints.at(1)/ints.at(0);
-    if (tekija != 0){
-    for(size_t i = 0; i <= ints.size()-1; ++i){
-        int tekija2 = ints.at(i+1)/ints.at(i);
-        if (tekija2 != tekija){
+    if (ints.at(0) == 0) {
+        return false;
+    }
+
+    int tekija = ints.at(1) / ints.at(0);
+    for (size_t i = 1; i < ints.size() - 1; ++i) {
+        if (ints.at(i) == 0 || ints.at(i + 1) / ints.at(i) != tekija) {
             return false;
         }
-    }
     }
     return true;
 }
 
 void triple_integers(std::vector<int>& ints){
 
-    for(size_t i=0; i< ints.size(); ++i){
+    for(size_t i=0; i<ints.size(); ++i){
         ints.at(i) *= 3;
     }
 }
