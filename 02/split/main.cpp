@@ -6,6 +6,35 @@
 // TODO: Implement split function here
 // Do not change main function
 
+using namespace std;
+
+vector<string> split(const string& input, const char& separator, bool ignore_empty = false){
+
+    vector<string> result;
+    string sentence = input;
+
+    while (sentence.find(separator) != string::npos){
+        if (ignore_empty == false){
+        string word = sentence.substr(0, sentence.find(separator));
+        sentence = sentence.substr(sentence.find(separator)+1, sentence.size());
+
+        result.push_back(word);
+        } else {
+        string word = sentence.substr(0, sentence.find(separator));
+        sentence = sentence.substr(sentence.find(separator)+1, sentence.size());
+        if (word.length()!=0){
+        result.push_back(word);
+            } else{
+            continue;
+        }
+        }
+
+    }
+
+    result.push_back(sentence);
+    return result;
+}
+
 
 int main()
 {
