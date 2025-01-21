@@ -20,9 +20,14 @@ int main()
         }
 
         // TODO: implement your solution here
+
+        else{
+        shuffle(word.begin(), word.end(), generator);
 	
         std::cout << word << std::endl;
+        }
     }
 
     return EXIT_SUCCESS;
 }
+
