@@ -22,7 +22,7 @@ int main()
         // TODO: implement your solution here
 
         else{
-        shuffle(word.begin(), word.end(), generator);
+        shuffle(word.begin()+1, word.end()-1, generator);
 	
         std::cout << word << std::endl;
         }
