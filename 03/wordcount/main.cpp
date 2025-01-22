@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <string>
 #include <map>
+#include <set>
 #include <sstream>
 
 using namespace std;
@@ -14,6 +15,7 @@ void read_file(string file_name, vector<string>& tiedoston_tiedot){
 
     if (not tiedosto_olio){
         cout << "Error! The file " << file_name << " cannot be opened." << endl;
+        return;
     }
     string rivi;
     while (getline(tiedosto_olio, rivi)){
@@ -29,17 +31,20 @@ void find_index_and_word(const vector<string>& tiedoston_tiedot) {
 
     for (size_t i = 0; i < tiedoston_tiedot.size(); ++i) {
         stringstream ss(tiedoston_tiedot[i]);
-        string sana;
-        while (ss >> sana) { // Jakaa sanat välilyöntien perusteella
-            sana_ja_rivit[sana].push_back(i); // Lisää rivinumero sanan alle
+        string maara;
+        while (ss >> maara) { // Jakaa sanat välilyöntien perusteella
+            sana_ja_rivit[maara].push_back(i); // Lisää rivinumero sanan alle
         }
     }
 
     //  tulostetaan kaikki sanat
-    for (const auto& pari : sana_ja_rivit) {
-        cout << pari.first << " " << pari.second.size() << ": ";
-        for (int rivi : pari.second) {
-            cout << rivi + 1<< ", ";
+    for (const auto& sana : sana_ja_rivit) {
+        cout << sana.first << " " << sana.second.size() << ": ";
+        for (size_t j = 0; j < sana.second.size(); ++j) {
+            if (j > 0) {
+                cout << ", ";
+            }
+            cout << sana.second[j] + 1; // Lisää 1, koska rivit ovat 0-pohjaisia
         }
         cout << endl;
     }
@@ -55,6 +60,10 @@ int main()
     vector<string>tiedoston_tiedot;
 
     read_file(file_name,tiedoston_tiedot);
+
+    if (tiedoston_tiedot.empty()){
+        return EXIT_FAILURE;
+    }
 
     find_index_and_word(tiedoston_tiedot);
 
