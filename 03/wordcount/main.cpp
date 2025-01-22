@@ -40,16 +40,20 @@ void find_index_and_word(const vector<string>& tiedoston_tiedot) {
     //  tulostetaan kaikki sanat
     for (const auto& sana : sana_ja_rivit) {
         cout << sana.first << " " << sana.second.size() << ": ";
-        for (size_t j = 0; j < sana.second.size(); ++j) {
+        set<int> unique_rivit(sana.second.begin(), sana.second.end());
+        for (size_t j = 0; j < unique_rivit.size(); ++j) {
+
             if (j > 0) {
                 cout << ", ";
             }
-            cout << sana.second[j] + 1; // Lisää 1, koska rivit ovat 0-pohjaisia
+            cout << sana.second[j] + 1;
         }
         cout << endl;
     }
 
 }
+
+
 
 int main()
 {
