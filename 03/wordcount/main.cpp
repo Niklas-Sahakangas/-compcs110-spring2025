@@ -39,8 +39,8 @@ void find_index_and_word(const vector<string>& tiedoston_tiedot) {
 
     //  tulostetaan kaikki sanat
     for (const auto& sana : sana_ja_rivit) {
-        cout << sana.first << " " << sana.second.size() << ": ";
         set<int> unique_rivit(sana.second.begin(), sana.second.end());
+        cout << sana.first << " " << unique_rivit.size() << ": ";
         for (size_t j = 0; j < unique_rivit.size(); ++j) {
 
             if (j > 0) {
