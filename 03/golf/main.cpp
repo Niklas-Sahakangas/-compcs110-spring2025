@@ -45,7 +45,6 @@ struct Round
 
 
 
-
 // Alustetaan tietorakenne, johon tallennetaan tietyllä hakuavaimella hyötydataa.
 //Käytetään pelaaja-kierros datan tallentamiseen struct rakennetta.
 //           Kaupunki    Kerho       Pelaajan tiedot
@@ -56,7 +55,7 @@ using DATA = map<string, map<string, vector< Round>>>;
 
 // Funktio, joka jakaa merkkijonon osiin erotinmerkin perusteella
 vector<string> split(const string& line, char delimiter) {
-    vector<string> strings; // Tähän talletetaan osat
+    vector<string> strings; // Tähän tallennetaan osat
     string token;
     istringstream tokenstream(line);
 
@@ -75,14 +74,14 @@ vector<string> split(const string& line, char delimiter) {
 // Luodaan funktio, joka lukee tiedoston datan ja tallentaa sen valittuun tietorakenteeseen.
 // Param: file_name (tiedoston nimi, jota halutaan lukea), DATA (Tietorakenne, johon tiedot tallennetaan)
 // Return: DATA (Täydennetty tietorakenne tiedoston tiedoilla)
-bool reading_file(string file_name, DATA&){
+bool reading_file(string file_name, DATA& DATA ){
 
     ifstream fileread(file_name);
     string line;
 
 
     //Ehto, joka tarkastaa voidaanko tiedosto avata.
-    if (!fileread){
+    if (not fileread){
         cout << "Error: The specified file cannot be opened!"<< endl;
         return EXIT_FAILURE;
     }
@@ -95,13 +94,21 @@ bool reading_file(string file_name, DATA&){
             return EXIT_FAILURE;
         }
 
-        vector<string>splitted_line = split(line, ";");
+        vector<string> splitted_line = split(line, ';');
 
-
+        // Tarkastetaan onko kaikki tarvittavat tiedot.
         if (splitted_line.size() != 4){
            cout << "Error: The specified file has an erroneous line!";
            return EXIT_FAILURE;
         }
+
+        string town = splitted_line[0];
+        string club = splitted_line[1];
+        string player = splitted_line[2];
+        int score = stoi(splitted_line[3]);
+
+        // Lisätään saadut tiedot DATA tietorakenteeseen.
+        DATA[town][club].push_back({player, score});
     }
 
     return EXIT_SUCCESS;
@@ -118,9 +125,8 @@ int main()
     cout << "Input file: ";
     cin >> file_name;
 
-
-    reading_file(file_name);
-
+    DATA data;
+    reading_file(file_name, data);
 
 
     return 0;
