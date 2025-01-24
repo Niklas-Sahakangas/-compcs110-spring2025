@@ -17,7 +17,7 @@ void read_file(string filename, map <string, int>& scores){
     }
     string rivi;
     while (getline(tiedosto_olio, rivi)){
-        size_t erotin = rivi.find(";");
+        size_t erotin = rivi.find(":");
         string eka = rivi.substr(0, erotin);
         int pistemaara = stoi(rivi.substr(erotin + 1));
         scores[eka] += pistemaara;
@@ -39,10 +39,12 @@ int main()
 
     read_file(file_name, scores);
 
-
+    if (scores.empty()){
+        return EXIT_FAILURE;
+    }
     cout << "Final scores:" << endl;
     for (const auto& pari : scores){
-        cout << pari.first << "; " << pari.second <<endl;
+        cout << pari.first << ": " << pari.second <<endl;
     }
     return 0;
 }
