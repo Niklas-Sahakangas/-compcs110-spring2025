@@ -23,6 +23,7 @@
  *
  * Huomioita ohjelmasta ja sen toteutuksesta:
  *
+ *
  * */
 
 
@@ -116,16 +117,56 @@ bool reading_file(string file_name, DATA& DATA ){
 
 
 
+// Funktiossa tulostetaan käyttäjän syötteen mukaan kaikki halutut kaupungit,
+// sekä kaupunkien kaikki golfkerhot käyttäen hyväksi tallennettua tietorakennetta.
+// param: DATA (tietorakenne)
 void places(const DATA& data){
-    // TODO
-
-void clubs(const DATA& data, string city){
-    // TODO
+    for(const auto& city_entry: data){
+        string city = city_entry.first;
+        cout << city <<endl;
+        for(const auto& club_entry : city_entry.second){
+            string club = club_entry.first;
+            cout << "--" << club << endl;
+        }
+    }
 }
 
-void rounds(const DATA& data){
-    // TODO
+
+
+// Funktiossa etsitään tietorakenteesta tietyllä avaimella (kaupungin nimi)
+// haluttu hyötytieto(kaupungin kerhot).
+// param: DATA (tietorakenne), string city(hakuavain)
+// return: tuloste halutusta hyötytiedosta
+void clubs(const DATA& data, string city){
+
+    auto clubs_in_city = data.find(city);
+    if (clubs_in_city == data.end()){
+        cout << "Error: The given location not found!";
     }
+
+    for(const auto& club_entry: clubs_in_city->second){
+        string club = club_entry.first;
+        cout << "--" << club << endl;
+    }
+}
+
+
+// Funktio etsii DATA tietorakenteesta tiettyä kenttää vastaavien pelaajien tiedot
+// ja tulostaa ne.
+// param: DATA(tietorakenne), club_name (etsitty kenttä), Round (struct)
+// return: tuloste pelaaja : tulos
+void rounds(const DATA& data, string club_name, Round round){
+
+    for (const auto& city : data){
+
+        for (const auto& club : city.second){
+            if (club.first == club_name){
+                cout << round.name << " : " << round.score << endl;
+            }
+        }
+    }
+}
+
 
 void played(const DATA& data){
     // TODO
@@ -134,41 +175,55 @@ void played(const DATA& data){
 void compare(const DATA& data){
     // TODO
 }
+
+
+
+
+
 int main()
 {
 
     string file_name;
     cout << "Input file: ";
     cin >> file_name;
+    cin.ignore();
 
     DATA data;
-    reading_file(file_name, data);
-
-    string input;
-    cout << "> ";
-    getline(cin,input);
+    Round Round;
+    reading_file(file_name, data); //Tallennetaan tiedoston tiedot ohjelman tietorakenteeseen.
 
 
-    vector<string>splitted_input = split(input, ' ');
+    while (true){
+
+        string input;
+        cout << "> ";
+        getline(cin,input);
 
 
-    while (splitted_input[0] != "quit"){
-
-        if (splitted_input[0] == "places"){
-            places(data)
+        vector<string>splitted_input = split(input, ' ');
+        if (splitted_input.empty()) {
+            continue;
         }
-        if (splitted_input[0] == "clubs"){
-            clubs(data, splitted_input[1])
+        else if (splitted_input[0] == "quit"){
+            break;
         }
-        if (splitted_input[0] == "rounds"){
-            rounds(data, splitted_input[2])
-        }
-        if (splitted_input[0] == "played"){
-            played(data, )
-        }
-        if (splitted_input[0] == "compare"){
 
-        }else{
+        else if (splitted_input[0] == "places"){
+            places(data);
+        }
+        else if (splitted_input[0] == "clubs"){
+           clubs(data, splitted_input[1]);
+        }
+        else if (splitted_input[0] == "rounds"){
+            rounds(data, splitted_input[2], Round);
+        }
+        else if (splitted_input[0] == "played"){
+            played(data);
+        }
+        else if (splitted_input[0] == "compare"){
+            compare(data,)
+        }
+        else{
             cout << "Error: unknown command: " << input;
         }
     }
@@ -176,4 +231,4 @@ int main()
 
     return 0;
 }
-}
+
