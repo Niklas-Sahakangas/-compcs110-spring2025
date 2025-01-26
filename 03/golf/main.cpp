@@ -116,11 +116,27 @@ bool reading_file(string file_name, DATA& DATA ){
 
 
 
+void places(const DATA& data){
+    // TODO
 
+void clubs(const DATA& data, string city){
+    // TODO
+}
 
+void rounds(const DATA& data){
+    // TODO
+    }
 
+void played(const DATA& data){
+    // TODO
+}
+
+void compare(const DATA& data){
+    // TODO
+}
 int main()
 {
+
     string file_name;
     cout << "Input file: ";
     cin >> file_name;
@@ -128,6 +144,36 @@ int main()
     DATA data;
     reading_file(file_name, data);
 
+    string input;
+    cout << "> ";
+    getline(cin,input);
+
+
+    vector<string>splitted_input = split(input, ' ');
+
+
+    while (splitted_input[0] != "quit"){
+
+        if (splitted_input[0] == "places"){
+            places(data)
+        }
+        if (splitted_input[0] == "clubs"){
+            clubs(data, splitted_input[1])
+        }
+        if (splitted_input[0] == "rounds"){
+            rounds(data, splitted_input[2])
+        }
+        if (splitted_input[0] == "played"){
+            played(data, )
+        }
+        if (splitted_input[0] == "compare"){
+
+        }else{
+            cout << "Error: unknown command: " << input;
+        }
+    }
+
 
     return 0;
+}
 }
