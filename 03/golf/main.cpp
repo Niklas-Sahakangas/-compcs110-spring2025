@@ -112,6 +112,7 @@ bool reading_file(string file_name, DATA& DATA ){
         DATA[town][club].push_back({player, score});
     }
 
+
     return EXIT_SUCCESS;
 }
 
@@ -141,7 +142,7 @@ void clubs(const DATA& data, string city){
 
     auto clubs_in_city = data.find(city);
     if (clubs_in_city == data.end()){
-        cout << "Error: The given location not found!";
+        cout << "Error: The given location not found!" << endl;
     }
 
     for(const auto& club_entry: clubs_in_city->second){
@@ -153,28 +154,81 @@ void clubs(const DATA& data, string city){
 
 // Funktio etsii DATA tietorakenteesta tiettyä kenttää vastaavien pelaajien tiedot
 // ja tulostaa ne.
-// param: DATA(tietorakenne), club_name (etsitty kenttä), Round (struct)
+// param: DATA(tietorakenne), club_name (etsitty kenttä)
 // return: tuloste pelaaja : tulos
-void rounds(const DATA& data, string club_name, Round round){
+void rounds(const DATA& data, string club_name){
 
-    for (const auto& city : data){
-
-        for (const auto& club : city.second){
-            if (club.first == club_name){
-                cout << round.name << " : " << round.score << endl;
+    for (const auto& city_entry : data) {
+        for (const auto& club_entry : city_entry.second) {
+            if (club_entry.first == club_name){
+            for (const auto& player_entry : club_entry.second) {
+                cout << player_entry.name << " : " << player_entry.score << endl;
+                }
             }
         }
     }
+    cout << "Error: The given club not found!"<< endl;
 }
 
 
-void played(const DATA& data){
+
+void played(const DATA& data, string player){
+
+    int played_rounds = 0;
+    vector < int > player_scores;
+
+
+    // Silmukka käy läpi jokaisen kaupungin ja kerhon ja etsii
+    // onko tietty pelaaja pelannut kyseisellä kentällä.
+    for(const auto& city_entry: data){
+        for(const auto& club_entry : city_entry.second){
+            for(const auto &player_entry : club_entry.second){
+                if(player_entry.name == player){
+                    played_rounds += 1; // Lisätään pelattu kierros
+                    player_scores.push_back(player_entry.score); // Lisätään kierroksen tulos.
+                }
+            }
+        }
+    }
+    if (played_rounds == 0){
+        cout << "Error: The player hasn't played any rounds!";
+        return;
+    }
+
+
+    sort(player_scores.begin(), player_scores.end());
+
+    if(played_rounds < 3){
+        cout << player << " has too few rounds for a handicap:";
+        return;
+    }
+    // Determine the number of scores to consider (up to 5)
+    int num_scores = min(5, static_cast<int>(player_scores.size()));
+    vector<int> best_five(player_scores.begin(), player_scores.begin() + num_scores);
+
+    // Calculate the average of the best five scores
+    int sum = 0;
+    for (int number : best_five) {
+        sum += number;
+    }
+    int HCP = sum / num_scores;
+
+        cout << player <<" has a HCP of " << HCP << " with following results"<< endl;
+        for(const auto& city_entry: data){
+            for(const auto& club_entry : city_entry.second){
+                for(const auto &player_entry : club_entry.second){
+                    if(player_entry.name == player){
+                    cout << city_entry.first << " : " << club_entry.first << " : " << player_entry.score << endl;
+                    }
+                }
+            }
+        }
+    }
+
+
+//void compare(const DATA& data){
     // TODO
-}
-
-void compare(const DATA& data){
-    // TODO
-}
+//}
 
 
 
@@ -215,16 +269,16 @@ int main()
            clubs(data, splitted_input[1]);
         }
         else if (splitted_input[0] == "rounds"){
-            rounds(data, splitted_input[2], Round);
+            rounds(data, splitted_input[1]);
         }
         else if (splitted_input[0] == "played"){
-            played(data);
+            played(data, splitted_input[1]);
         }
-        else if (splitted_input[0] == "compare"){
-            compare(data,)
-        }
+        //else if (splitted_input[0] == "compare"){
+        //    compare(data,)
+        //}
         else{
-            cout << "Error: unknown command: " << input;
+            cout << "Error: unknown command: " << input << endl;
         }
     }
 
