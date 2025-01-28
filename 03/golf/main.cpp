@@ -157,17 +157,20 @@ void clubs(const DATA& data, string city){
 // param: DATA(tietorakenne), club_name (etsitty kenttä)
 // return: tuloste pelaaja : tulos
 void rounds(const DATA& data, string club_name){
-
+    int inspect = 0;
     for (const auto& city_entry : data) {
         for (const auto& club_entry : city_entry.second) {
             if (club_entry.first == club_name){
+                inspect += 1;
             for (const auto& player_entry : club_entry.second) {
                 cout << player_entry.name << " : " << player_entry.score << endl;
                 }
             }
         }
     }
-    cout << "Error: The given club not found!"<< endl;
+    if (inspect == 0){
+        cout << "Error: The given club not found!"<< endl;
+    }
 }
 
 
@@ -202,11 +205,10 @@ void played(const DATA& data, string player){
         cout << player << " has too few rounds for a handicap:";
         return;
     }
-    // Determine the number of scores to consider (up to 5)
+
     int num_scores = min(5, static_cast<int>(player_scores.size()));
     vector<int> best_five(player_scores.begin(), player_scores.begin() + num_scores);
 
-    // Calculate the average of the best five scores
     int sum = 0;
     for (int number : best_five) {
         sum += number;
@@ -265,12 +267,28 @@ int main()
         else if (splitted_input[0] == "places"){
             places(data);
         }
+
         else if (splitted_input[0] == "clubs"){
            clubs(data, splitted_input[1]);
         }
+
         else if (splitted_input[0] == "rounds"){
-            rounds(data, splitted_input[1]);
+            if (splitted_input.size() == 2){
+                rounds(data, splitted_input[1]);
+            }
+            else if(splitted_input.size() > 2){
+                string club;
+                for (size_t i=1; i < splitted_input.size(); ++i){
+                    if (i > 1) {
+                        club += " "; // Lisää välilyönti, jos ei ole ensimmäinen sana
+                    }
+                    club += splitted_input[i];
+                }
+                cout << club << endl;
+                rounds(data, club);
+                }
         }
+
         else if (splitted_input[0] == "played"){
             played(data, splitted_input[1]);
         }
