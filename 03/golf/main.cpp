@@ -131,7 +131,7 @@ bool reading_file(string file_name, DATA& DATA ){
     }
 
 
-    return false;
+    return true;
 }
 
 
@@ -171,24 +171,40 @@ void clubs(const DATA& data, string city){
 }
 
 
+
 // Funktio etsii DATA tietorakenteesta tiettyä kenttää vastaavien pelaajien tiedot
 // ja tulostaa ne. Mikäli etsitty kenttä löytyy lisätään tarkastus muuttujaan arvo.
 // param: DATA(tietorakenne), club_name (etsitty kenttä)
 // return: tuloste pelaaja : tulos
 void rounds(const DATA& data, string club_name){
     int inspect = 0;
+    vector < pair<string, int >> results; // Tähän tallennetaan etsityt pelaajan tiedot
+
+
     for (const auto& city_entry : data) {
         for (const auto& club_entry : city_entry.second) {
             if (club_entry.first == club_name){
                 inspect += 1;
             for (const auto& player_entry : club_entry.second) {
-                cout << player_entry.name << " : " << player_entry.score << endl;
+                results.push_back({player_entry.name,player_entry.score});
                 }
             }
         }
     }
     if (inspect == 0){
         cout << "Error: The given club not found!"<< endl;
+    }
+
+    // Järjestetään suuruusjärjestykseen
+    sort(results.begin(), results.end(), [](auto& a, auto& b) {return a.second < b.second;});
+
+    for (const auto& reverse_player_entry: results){
+        if (reverse_player_entry.second > 0){
+            cout << reverse_player_entry.first << " : +" << reverse_player_entry.second << endl;
+        }
+        else{
+            cout << reverse_player_entry.first << " : " << reverse_player_entry.second << endl;
+        }
     }
 }
 
@@ -201,9 +217,6 @@ void rounds(const DATA& data, string club_name){
 vector < int > player_scores_in_vector(DATA data, string player){
     vector < int > player_scores;
 
-
-    // Silmukka käy läpi jokaisen kaupungin ja kerhon ja etsii
-    // onko tietty pelaaja pelannut kyseisellä kentällä.
     for(const auto& city_entry: data){
         for(const auto& club_entry : city_entry.second){
             for(const auto &player_entry : club_entry.second){
@@ -241,52 +254,61 @@ double calculateHCP(vector<int> player_scores){
 
 
 
-
 // Funktiossa tarkastellaan pelattujen kierrosten avulla voidaanko tietylle
 // pelaajalle laskea tasoitus ja mikä tasoitus on, sekä palautetaan käyttäjälle
 // tiedot.
-//param: DATA (tietorakenne), player(etsitty pelaaja)
+// param: DATA (tietorakenne), player(etsitty pelaaja)
 // return: HCP (jos se voidaan laskea), pelatut kierrokset
 void played(const DATA& data, string player){
 
-    vector <int> player_scores = player_scores_in_vector(data,player);
+    vector < tuple<string,string, int >> results; // Tähän tallennetaan etsityt pelaajan tiedot
 
 
-    if (player_scores.size() == 0){
+    for (const auto& city_entry : data) {
+        for (const auto& club_entry : city_entry.second) {
+            for (const auto& player_entry : club_entry.second) {
+                if(player_entry.name == player)
+                results.push_back({city_entry.first, club_entry.first, player_entry.score});
+                }
+            }
+        }
+
+
+
+    if (results.size() == 0){
         cout << "Error: The player hasn't played any rounds!" << endl;
         return;
     }
 
+    sort(results.begin(), results.end(), [](auto& a, auto& b) {return get<2>(a) < get<2>(b);});
 
-    if(player_scores.size() < 3){
+    if(results.size() < 3){
         cout << player << " has too few rounds for a handicap:" << endl;
-        for(const auto& city_entry: data){
-            for(const auto& club_entry : city_entry.second){
-                for(const auto &player_entry : club_entry.second){
-                    if(player_entry.name == player){
-                    cout << city_entry.first << " : " << club_entry.first << " : " << player_entry.score << endl;
-                    }
-                }
-            }
+        for (const auto& [city, club, score] : results){
+            cout <<  city << " : " << club << " : " << score << endl;
         }
         return;
     }
 
-        double HCP = calculateHCP(player_scores);
+    vector<int> player_scores;
+    for (const auto& [city, club, score] : results) {
+        player_scores.push_back(score);
+    }
+    double HCP = calculateHCP(player_scores);
 
-        cout << player <<" has a HCP of " << HCP << " with following results"<< endl;
-        for(const auto& city_entry: data){
-            for(const auto& club_entry : city_entry.second){
-                for(const auto &player_entry : club_entry.second){
-                    if(player_entry.name == player){
-                    cout << city_entry.first << " : " << club_entry.first << " : " << player_entry.score << endl;
-                    }
-                }
-            }
-        }
+    cout << player <<" has a HCP of " << HCP << " with following results:"<< endl;
+    for (const auto& [city, club, score] : results){
+        cout <<  city << " : " << club << " : " << score << endl;
     }
 
+}
 
+
+
+// Funktiossa tarkastellaan kahden pelaajan pelaamia golf kierroksia ja tulostetaan käyttäjälle
+// tieto, miten pelaajat ovat pelanneet verrattuna toisiinsa.
+// param: DATA(tietorakenne), player1(tarkasteltava pelaaja1), player2(tarkasteltava pelaaja(2))
+// return: tulostaa vertailutiedot
 void compare(const DATA& data, string player1, string player2){
 
     vector <int> first_data = player_scores_in_vector(data, player1);
@@ -312,10 +334,10 @@ void compare(const DATA& data, string player1, string player2){
             else {cout << "with HCP of " << HCP2 << endl;}
     }
 
-    if (first_data.size()==0 and second_data.size()==0){
+    // Tulostetaan kommentit pelatuista/pelaamattomista kierroksista.
+    if (first_data.size()<3 and second_data.size()<3){
         cout << "Either hasn't played enough golf" << endl;
     }
-
     else if (HCP == HCP2){
         cout << "Both have played as good golf" << endl;
     } else if (HCP < HCP2){
@@ -341,9 +363,9 @@ int main()
 
     DATA data;
     Round Round;
-    reading_file(file_name, data); //Tallennetaan tiedoston tiedot ohjelman tietorakenteeseen.
-
-
+    if (not reading_file(file_name, data)){ //Tallennetaan tiedoston tiedot ohjelman tietorakenteeseen.
+        return EXIT_FAILURE;
+    }
     while (true){
 
         string input;
