@@ -54,7 +54,10 @@ using DATA = map<string, map<string, vector< Round>>>;
 
 
 
-// Funktio, joka jakaa merkkijonon osiin erotinmerkin perusteella
+// Funktio, joka jakaa merkkijonon osiin erotinmerkin perusteella.
+// Jos syöte sisältää esimerkiksi nimen arvoilla etunimi-sukunimi, kirjoitetaan tiedot
+// lainausmerkkeihin ja tallennetaan yhdeksi vektorin alkioksi.
+// param: line(syöte), delimiter(erotinmerkki)
 vector<string> split(const string& line, char delimiter) {
     vector<string> strings;
     istringstream tokenstream(line);
@@ -286,7 +289,41 @@ void played(const DATA& data, string player){
 
 void compare(const DATA& data, string player1, string player2){
 
-// TODO
+    vector <int> first_data = player_scores_in_vector(data, player1);
+    double HCP = calculateHCP(first_data);
+
+    if(first_data.size() == 0){
+        cout << player1 << " has played no rounds of golf"<< endl;
+    } else if(first_data.size() > 0){
+        cout << player1 << " has played "<< first_data.size() << " rounds of golf, with HCP of " <<HCP << endl;
+    }
+
+
+    vector <int> second_data = player_scores_in_vector(data, player2);
+    double HCP2 = calculateHCP(second_data);
+
+    if(second_data.size() == 0){
+        cout << player2 << " has played no rounds of golf"<< endl;
+    } else if(second_data.size() > 0){
+        cout << player2 << " has played "<< second_data.size() << " rounds of golf, ";
+            if (second_data.size() < 3){
+               cout << "but hasn't played enough for a handicap" << endl;
+            }
+            else {cout << "with HCP of " << HCP2 << endl;}
+    }
+
+    if (first_data.size()==0 and second_data.size()==0){
+        cout << "Either hasn't played enough golf" << endl;
+    }
+
+    else if (HCP == HCP2){
+        cout << "Both have played as good golf" << endl;
+    } else if (HCP < HCP2){
+        cout << player1 << " has played better golf" << endl;
+    } else if (HCP > HCP2){
+        cout << player2 << " has played better golf" << endl;
+    }
+
 
 }
 
