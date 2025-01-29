@@ -56,17 +56,32 @@ using DATA = map<string, map<string, vector< Round>>>;
 
 // Funktio, joka jakaa merkkijonon osiin erotinmerkin perusteella
 vector<string> split(const string& line, char delimiter) {
-    vector<string> strings; // Tähän tallennetaan osat
-    string token;
+    vector<string> strings;
     istringstream tokenstream(line);
+    string token;
+    bool inQuotes = false;
+    string word;
 
-    // Käydään merkkijono läpi ja jaetaan se osiin
-    while (getline(tokenstream, token, delimiter)) {
-        strings.push_back(token);
+    for (char ch : line) {
+        if (ch == '"') {
+            inQuotes = !inQuotes; // Vaihdetaan lainausmerkkien tilaa
+        } else if (ch == delimiter and not inQuotes) {
+            // Jos erotinmerkki ja ei olla lainausmerkkien sisällä, lisätään osa
+            strings.push_back(word);
+            word.clear();
+        } else {
+            word += ch; // Lisätään merkki nykyiseen osaan
+        }
+    }
+
+    // Lisätään viimeinen osa
+    if (!word.empty()) {
+        strings.push_back(word);
     }
 
     return strings;
 }
+
 
 
 
@@ -84,7 +99,7 @@ bool reading_file(string file_name, DATA& DATA ){
     //Ehto, joka tarkastaa voidaanko tiedosto avata.
     if (not fileread){
         cout << "Error: The specified file cannot be opened!"<< endl;
-        return EXIT_FAILURE;
+        return false;
     }
 
     while(getline(fileread,line)){
@@ -92,7 +107,7 @@ bool reading_file(string file_name, DATA& DATA ){
         // Ehto, joka tarkastaa onko tarkasteltu rivi tyhjä.
         if (line.empty()){
             cout << "Error: A line has an empty value!" << endl;
-            return EXIT_FAILURE;
+            return false;
         }
 
         vector<string> splitted_line = split(line, ';');
@@ -100,7 +115,7 @@ bool reading_file(string file_name, DATA& DATA ){
         // Tarkastetaan onko kaikki tarvittavat tiedot.
         if (splitted_line.size() != 4){
            cout << "Error: The specified file has an erroneous line!";
-           return EXIT_FAILURE;
+           return false;
         }
 
         string town = splitted_line[0];
@@ -113,7 +128,7 @@ bool reading_file(string file_name, DATA& DATA ){
     }
 
 
-    return EXIT_SUCCESS;
+    return false;
 }
 
 
@@ -143,6 +158,7 @@ void clubs(const DATA& data, string city){
     auto clubs_in_city = data.find(city);
     if (clubs_in_city == data.end()){
         cout << "Error: The given location not found!" << endl;
+        return;
     }
 
     for(const auto& club_entry: clubs_in_city->second){
@@ -153,7 +169,7 @@ void clubs(const DATA& data, string city){
 
 
 // Funktio etsii DATA tietorakenteesta tiettyä kenttää vastaavien pelaajien tiedot
-// ja tulostaa ne.
+// ja tulostaa ne. Mikäli etsitty kenttä löytyy lisätään tarkastus muuttujaan arvo.
 // param: DATA(tietorakenne), club_name (etsitty kenttä)
 // return: tuloste pelaaja : tulos
 void rounds(const DATA& data, string club_name){
@@ -175,9 +191,11 @@ void rounds(const DATA& data, string club_name){
 
 
 
-void played(const DATA& data, string player){
-
-    int played_rounds = 0;
+// Funktio, jossa käydään läpi jokaisen kaupungin ja kerhon ja etsii
+// onko tietty pelaaja pelannut kyseisellä kentällä.
+// Param: DATA (tietorakenne), player (etsitty pelaaja)
+// return: vector player_scores (pelaajan tulokset vektorimuodossa)
+vector < int > player_scores_in_vector(DATA data, string player){
     vector < int > player_scores;
 
 
@@ -187,33 +205,71 @@ void played(const DATA& data, string player){
         for(const auto& club_entry : city_entry.second){
             for(const auto &player_entry : club_entry.second){
                 if(player_entry.name == player){
-                    played_rounds += 1; // Lisätään pelattu kierros
                     player_scores.push_back(player_entry.score); // Lisätään kierroksen tulos.
                 }
             }
         }
     }
-    if (played_rounds == 0){
-        cout << "Error: The player hasn't played any rounds!";
-        return;
-    }
+    return player_scores;
+}
 
 
+
+
+// Funktio, joka laskee tietyn pelaajan golf-tasoituksen pelattujen
+// kierrosten perusteella.
+// param: vector player_scores (vektori tuloksista)
+// return: HCP (laskettu tasoitus)
+double calculateHCP(vector<int> player_scores){
     sort(player_scores.begin(), player_scores.end());
-
-    if(played_rounds < 3){
-        cout << player << " has too few rounds for a handicap:";
-        return;
-    }
-
     int num_scores = min(5, static_cast<int>(player_scores.size()));
     vector<int> best_five(player_scores.begin(), player_scores.begin() + num_scores);
 
-    int sum = 0;
+    double sum = 0.0;
     for (int number : best_five) {
         sum += number;
     }
-    int HCP = sum / num_scores;
+    double HCP = sum / num_scores;
+    return HCP;
+
+
+}
+
+
+
+
+
+// Funktiossa tarkastellaan pelattujen kierrosten avulla voidaanko tietylle
+// pelaajalle laskea tasoitus ja mikä tasoitus on, sekä palautetaan käyttäjälle
+// tiedot.
+//param: DATA (tietorakenne), player(etsitty pelaaja)
+// return: HCP (jos se voidaan laskea), pelatut kierrokset
+void played(const DATA& data, string player){
+
+    vector <int> player_scores = player_scores_in_vector(data,player);
+
+
+    if (player_scores.size() == 0){
+        cout << "Error: The player hasn't played any rounds!" << endl;
+        return;
+    }
+
+
+    if(player_scores.size() < 3){
+        cout << player << " has too few rounds for a handicap:" << endl;
+        for(const auto& city_entry: data){
+            for(const auto& club_entry : city_entry.second){
+                for(const auto &player_entry : club_entry.second){
+                    if(player_entry.name == player){
+                    cout << city_entry.first << " : " << club_entry.first << " : " << player_entry.score << endl;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+        double HCP = calculateHCP(player_scores);
 
         cout << player <<" has a HCP of " << HCP << " with following results"<< endl;
         for(const auto& city_entry: data){
@@ -228,9 +284,11 @@ void played(const DATA& data, string player){
     }
 
 
-//void compare(const DATA& data){
-    // TODO
-//}
+void compare(const DATA& data, string player1, string player2){
+
+// TODO
+
+}
 
 
 
@@ -290,11 +348,25 @@ int main()
         }
 
         else if (splitted_input[0] == "played"){
-            played(data, splitted_input[1]);
+            if (splitted_input.size() == 2){
+                played(data, splitted_input[1]);
+            }
+            else if(splitted_input.size() > 2){
+                string name;
+                for (size_t i=1; i < splitted_input.size(); ++i){
+                    if (i > 1) {
+                        name += " "; // Lisää välilyönti, jos ei ole ensimmäinen sana
+                    }
+                    name += splitted_input[i];
+                }
+                cout << name << endl;
+                rounds(data, name);
+                }
+
         }
-        //else if (splitted_input[0] == "compare"){
-        //    compare(data,)
-        //}
+        else if (splitted_input[0] == "compare"){
+            compare(data, splitted_input[1], splitted_input[2]);
+        }
         else{
             cout << "Error: unknown command: " << input << endl;
         }
