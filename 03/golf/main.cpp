@@ -411,23 +411,12 @@ int main()
         }
 
         else if (splitted_input[0] == "rounds"){
-            if (splitted_input.size() < 2){
+            if (splitted_input.size() != 2){
                 cout << "Error: In command: " << splitted_input[0]<< endl;
             }
-            else if (splitted_input.size() == 2){
+            else {
                 rounds(data, splitted_input[1]);
             }
-            else if(splitted_input.size() > 2){
-                string club;
-                for (size_t i=1; i < splitted_input.size(); ++i){
-                    if (i > 1) {
-                        club += " "; // Lisää välilyönti, jos ei ole ensimmäinen sana
-                    }
-                    club += splitted_input[i];
-                }
-                cout << club << endl;
-                rounds(data, club);
-                }
         }
 
         else if (splitted_input[0] == "played"){
