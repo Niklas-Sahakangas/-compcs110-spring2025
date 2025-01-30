@@ -107,16 +107,17 @@ bool reading_file(string file_name, DATA& DATA ){
 
     while(getline(fileread,line)){
 
+        vector<string> splitted_line = split(line, ';');
+
         // Ehto, joka tarkastaa onko tarkasteltu rivi tyhjä.
-        if (line.empty()){
+        if (splitted_line.empty()){
             cout << "Error: A line has an empty value!" << endl;
             return false;
         }
 
-        vector<string> splitted_line = split(line, ';');
 
         // Tarkastetaan onko kaikki tarvittavat tiedot.
-        if (splitted_line.size() != 4){
+        else if (splitted_line.size() != 4){
            cout << "Error: The specified file has an erroneous line!";
            return false;
         }
@@ -273,8 +274,6 @@ void played(const DATA& data, string player){
             }
         }
 
-
-
     if (results.size() == 0){
         cout << "Error: The player hasn't played any rounds!" << endl;
         return;
@@ -285,7 +284,12 @@ void played(const DATA& data, string player){
     if(results.size() < 3){
         cout << player << " has too few rounds for a handicap:" << endl;
         for (const auto& [city, club, score] : results){
-            cout <<  city << " : " << club << " : " << score << endl;
+            cout <<  city << " : " << club << " : ";
+            if (score > 0){
+                cout << "+"<< score << endl;
+            } else{
+                cout << score << endl;
+            }
         }
         return;
     }
@@ -298,7 +302,12 @@ void played(const DATA& data, string player){
 
     cout << player <<" has a HCP of " << HCP << " with following results:"<< endl;
     for (const auto& [city, club, score] : results){
-        cout <<  city << " : " << club << " : " << score << endl;
+        cout <<  city << " : " << club << " : ";
+        if (score > 0){
+            cout << "+"<< score << endl;
+        } else{
+            cout << score << endl;
+        }
     }
 
 }
@@ -316,6 +325,7 @@ void compare(const DATA& data, string player1, string player2){
 
     if(first_data.size() == 0){
         cout << player1 << " has played no rounds of golf"<< endl;
+        HCP = 55;
     } else if(first_data.size() > 0){
         cout << player1 << " has played "<< first_data.size() << " rounds of golf, with HCP of " <<HCP << endl;
     }
@@ -326,6 +336,7 @@ void compare(const DATA& data, string player1, string player2){
 
     if(second_data.size() == 0){
         cout << player2 << " has played no rounds of golf"<< endl;
+        HCP2 = 55;
     } else if(second_data.size() > 0){
         cout << player2 << " has played "<< second_data.size() << " rounds of golf, ";
             if (second_data.size() < 3){
@@ -382,15 +393,28 @@ int main()
         }
 
         else if (splitted_input[0] == "places"){
-            places(data);
+            if (splitted_input.size() > 1){
+                cout << "Error: In command: " << splitted_input[0]<< endl;
+            }
+            else{
+                places(data);
+           }
         }
 
         else if (splitted_input[0] == "clubs"){
-           clubs(data, splitted_input[1]);
+            if (splitted_input.size() > 2){
+                cout << "Error: In command: " << splitted_input[0]<< endl;
+            }
+            else{
+                clubs(data,splitted_input[1]);
+           }
         }
 
         else if (splitted_input[0] == "rounds"){
-            if (splitted_input.size() == 2){
+            if (splitted_input.size() < 2){
+                cout << "Error: In command: " << splitted_input[0]<< endl;
+            }
+            else if (splitted_input.size() == 2){
                 rounds(data, splitted_input[1]);
             }
             else if(splitted_input.size() > 2){
@@ -407,6 +431,9 @@ int main()
         }
 
         else if (splitted_input[0] == "played"){
+            if (splitted_input.size() < 2){
+                cout << "Error: In command: " << splitted_input[0]<< endl;
+            }
             if (splitted_input.size() == 2){
                 played(data, splitted_input[1]);
             }
@@ -418,16 +445,20 @@ int main()
                     }
                     name += splitted_input[i];
                 }
-                cout << name << endl;
                 rounds(data, name);
                 }
 
         }
         else if (splitted_input[0] == "compare"){
-            compare(data, splitted_input[1], splitted_input[2]);
+            if (splitted_input.size() > 3 or splitted_input.size() < 3){
+                cout << "Error: In command: " << splitted_input[0]<< endl;
+            }
+            else{
+                compare(data, splitted_input[1], splitted_input[2]);
+            }
         }
         else{
-            cout << "Error: unknown command: " << input << endl;
+            cout << "Error: Unknown command: " << input << endl;
         }
     }
 
