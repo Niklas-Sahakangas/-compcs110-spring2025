@@ -77,10 +77,8 @@ vector<string> split(const string& line, char delimiter) {
         }
     }
 
-    // Lisätään viimeinen osa
-    if (!word.empty()) {
-        strings.push_back(word);
-    }
+    // Lisätään vektoriin
+    strings.push_back(word);
 
     return strings;
 }
@@ -96,14 +94,14 @@ vector<string> split(const string& line, char delimiter) {
 bool reading_file(string file_name, DATA& DATA ){
 
     ifstream fileread(file_name);
-    string line;
-
 
     //Ehto, joka tarkastaa voidaanko tiedosto avata.
     if (not fileread){
         cout << "Error: The specified file cannot be opened!"<< endl;
         return false;
     }
+
+    string line = "";
     while(getline(fileread,line)){
 
         vector<string> splitted_line = split(line, ';');
