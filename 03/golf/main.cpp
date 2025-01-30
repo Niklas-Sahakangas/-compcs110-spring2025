@@ -109,15 +109,15 @@ bool reading_file(string file_name, DATA& DATA ){
 
         vector<string> splitted_line = split(line, ';');
 
-        // Tarkastetaan onko kaikki tarvittavat tiedot.
-        if (splitted_line.size() != 4){
-           cout << "Error: The specified file has an erroneous line!" << endl;
-           return false;
+        // Tarkistetaan, onko rivillä oikea määrä kenttiä
+        if (splitted_line.size() != 4) {
+            cout << "Error: The specified file has an erroneous line!" << endl;
+            return false;
         }
 
-        // Ehto, joka tarkastaa onko tarkasteltu rivi tyhjä.
-        for (const auto& value : splitted_line){
-            if (value.length() == 0){
+        // Tarkistetaan, onko jokin kenttä tyhjä
+        for (const auto& value : splitted_line) {
+            if (value.empty()) {
                 cout << "Error: A line has an empty value!" << endl;
                 return false;
             }
