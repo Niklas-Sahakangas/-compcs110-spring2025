@@ -110,15 +110,17 @@ bool reading_file(string file_name, DATA& DATA ){
         vector<string> splitted_line = split(line, ';');
 
         // Ehto, joka tarkastaa onko tarkasteltu rivi tyhjä.
-        if (splitted_line.empty()){
-            cout << "Error: A line has an empty value!" << endl;
-            return false;
+        for (const auto& value : splitted_line){
+            if (value.length() == 0){
+                cout << "Error: A line has an empty value!" << endl;
+                return false;
+            }
         }
 
 
         // Tarkastetaan onko kaikki tarvittavat tiedot.
-        else if (splitted_line.size() != 4){
-           cout << "Error: The specified file has an erroneous line!";
+        if (splitted_line.size() != 4){
+           cout << "Error: The specified file has an erroneous line!" << endl;
            return false;
         }
 
@@ -420,23 +422,12 @@ int main()
         }
 
         else if (splitted_input[0] == "played"){
-            if (splitted_input.size() < 2){
+            if (splitted_input.size() != 2){
                 cout << "Error: In command: " << splitted_input[0]<< endl;
             }
-            if (splitted_input.size() == 2){
+            else {
                 played(data, splitted_input[1]);
             }
-            else if(splitted_input.size() > 2){
-                string name;
-                for (size_t i=1; i < splitted_input.size(); ++i){
-                    if (i > 1) {
-                        name += " "; // Lisää välilyönti, jos ei ole ensimmäinen sana
-                    }
-                    name += splitted_input[i];
-                }
-                rounds(data, name);
-                }
-
         }
         else if (splitted_input[0] == "compare"){
             if (splitted_input.size() > 3 or splitted_input.size() < 3){
