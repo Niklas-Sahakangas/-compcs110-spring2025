@@ -5,9 +5,10 @@
  * ovat muotoa:
  * paikkakunta;kerhon_nimi;pelaajan_nimi;tulos.
  * Ohjelma tarkistaa, että tiedoston kultakin riviltä löytyy edellä
- * mainitut neljä datakenttää.
- *   Tiedostosta löytyvät tiedot kerätään sopivaan tietorakenteeseen, joka
- * koostuu STL:n säiliöistä ja tietueista. Tämän jälkeen käyttäjä voi
+ * mainitut neljä datakenttää. Mikäli datakenttiä on väärä määrä tai jokin
+ * kentistä on tyhjä, ohjelman suoritus keskeytyy.
+ *   Tiedostosta löytyvät tiedot kerätään sopivaan tietorakenteeseen DATA, joka
+ * koostuu map, vector ja struct rakenteista. Tämän jälkeen käyttäjä voi
  * tehdä hakuja tietorakenteeseen käyttämällä komentoja places, clubs,
  * rounds, played ja compare. Komennoilla on eri määrä parametreja,
  * ja ohjelma tarkistaa, että käyttäjä antoi oikean määrän parametreja
@@ -22,7 +23,9 @@
  * E-Mail: niklas.sahakangas@tuni.fi
  *
  * Huomioita ohjelmasta ja sen toteutuksesta:
- *
+ * Jokainen ohjelmaan liittyvä toiminto on toteutettu erillisessä funktiossa.
+ * Mikäli halutaan antaa esimerkiksi kaksi sanaa pitkä nimi on se annettava muodossa
+ * "Matti Meikäläinen".
  *
  * */
 
@@ -137,6 +140,7 @@ bool reading_file(string file_name, DATA& DATA ){
 // Funktiossa tulostetaan käyttäjän syötteen mukaan kaikki halutut kaupungit,
 // sekä kaupunkien kaikki golfkerhot käyttäen hyväksi tallennettua tietorakennetta.
 // param: DATA (tietorakenne)
+// return: tuloste halutusta hyötytiedosta
 void places(const DATA& data){
     for(const auto& city_entry: data){
         string city = city_entry.first;
@@ -248,6 +252,7 @@ double calculateHCP(vector<int> player_scores){
 
 
 }
+
 
 
 
