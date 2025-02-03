@@ -3,6 +3,10 @@
 #ifndef RECURSIVE_FUNC
 #define RECURSIVE_FUNC
 #endif
+#include <algorithm>
+#include <iostream>
+
+using namespace std;
 
 bool palindrome_recursive(std::string s)
 {
@@ -10,8 +14,16 @@ bool palindrome_recursive(std::string s)
   // Do not remove RECURSIVE_FUNC declaration, it's necessary for automatic testing to work
   // ------------
 
+  string reverse_s = s.substr(0, s.size());
 
-  // Add your implementation here
+  reverse(reverse_s.begin(), reverse_s.end());
+
+  if (reverse_s == s){
+      return true;
+  }else{
+      return false;
+  }
+
 }
 
 // Do not modify rest of the code, or the automated testing won't work.
