@@ -14,16 +14,16 @@ bool palindrome_recursive(std::string s)
   // Do not remove RECURSIVE_FUNC declaration, it's necessary for automatic testing to work
   // ------------
 
-  string reverse_s = s.substr(0, s.size());
-
-  reverse(reverse_s.begin(), reverse_s.end());
-
-  if (reverse_s == s){
+    if (s.size()<= 1){
       return true;
-  }else{
+    }
+    if (s[0] != s[s.size()-1]){
       return false;
+    } else{
+      s.erase(s.begin());
+      s.pop_back();
+      return palindrome_recursive(s);
   }
-
 }
 
 // Do not modify rest of the code, or the automated testing won't work.
