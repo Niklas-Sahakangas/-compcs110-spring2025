@@ -30,8 +30,12 @@ int sum_recursive(std::vector<int>& v){
     // Do not remove RECURSIVE_FUNC declaration, it's necessary for automatic testing to work
     // ------------
 
-
-    // Add your implementation here
+    if (v.empty()){
+        return 0;
+    }
+    int sum = v.at(0);
+    v.erase(v.begin());
+    return sum + sum_recursive(v);
 }
 
 // Do not modify rest of the code, or the automated testing won't work.
