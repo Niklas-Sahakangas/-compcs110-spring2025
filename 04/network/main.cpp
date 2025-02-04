@@ -3,10 +3,15 @@
 #include <string>
 #include <vector>
 #include <set>
+#include <map>
+#include <algorithm>
+
+using namespace std;
 
 const std::string HELP_TEXT = "S = store id1 i2\nP = print id\n"
                               "C = count id\nD = depth id\n";
 
+using Network = map<string, vector<string>>;
 
 std::vector<std::string> split(const std::string& s,
                                const char delimiter,
@@ -31,14 +36,88 @@ std::vector<std::string> split(const std::string& s,
     return result;
 }
 
-// TODO: Implement command functions here
+
+void store(Network& net, string id1, string id2){
+
+    if (net.find(id1) == net.end()){
+        net[id1] = {};
+    }
+
+    if ( find(net.at(id1).begin(), net.at(id1).end(), id2) != net.at(id1).end() ){
+
+        return;
+    }
+
+    net[id1].push_back(id2);
+}
+
+
+
+
+
+void print(const Network& net, const string& id, int counter = 0){
+
+    for (int i = 0; i < counter; ++i){
+
+        cout << "..";
+    }
+
+    cout << id << endl;
+
+    if (net.find(id) != net.end()){
+
+        for (const string& child : net.at(id)){
+            print(net, child, counter+1);
+        }
+    }
+}
+
+
+
+
+int count(const Network& net, const string& id){
+
+
+    int counter = 0;
+
+    if (net.find(id) != net.end()){
+        for (const string& child : net.at(id)){
+            counter += 1;
+            counter += count(net, child);
+        }
+    }
+
+    return counter;
+}
+
+
+
+int depth(const Network& net, const string& id){
+
+    int max_depth = 0;
+
+    if (net.find(id) != net.end()){
+
+        for (const string& child : net.at(id)){
+
+            int counter = depth(net, child);
+
+            if (counter > max_depth){
+                max_depth = counter;
+            }
+
+        }
+    }
+
+    return max_depth + 1;
+}
 
 int main()
 {
      std::set<std::string> valid_commands = {"S", "s", "P", "p", "C", "c",
                                              "D", "d", "Q", "q"};
 
-    // TODO: Implement the datastructure here
+    Network data;
 
     while(true)
     {
@@ -69,13 +148,13 @@ int main()
             std::string id1 = parts.at(1);
             std::string id2 = parts.at(2);
 
-            // TODO: Implement the command here!
+            store(data, id1, id2);
 
         }
         // Other valid commands are not reasonable for an empty datastructure
 	// TODO: complete the condition below
         else if(valid_commands.find(command) != valid_commands.end()
-                /* and your datastructure is empty */)
+                and data.empty())
         {
             continue;
         }
@@ -88,7 +167,7 @@ int main()
             }
             std::string id = parts.at(1);
 
-            // TODO: Call the command function here!
+            print(data, id);
 
         }
         else if(command == "C" or command == "c")
@@ -100,7 +179,7 @@ int main()
             }
             std::string id = parts.at(1);
 
-            // TODO: Call the command function here!
+            cout <<count(data, id) << endl;
 
         }
         else if(command == "D" or command == "d")
@@ -112,7 +191,7 @@ int main()
             }
             std::string id = parts.at(1);
 
-            // TODO: Call the command function here!
+            cout <<depth(data, id) << endl;
 
         }
         else
