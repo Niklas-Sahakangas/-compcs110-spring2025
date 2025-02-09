@@ -2,7 +2,7 @@
 #include "iostream"
 
 Player::Player(const string& competitior):
-    competitior__(competitior)
+    competitior__(competitior), points__(0)
 {
 
 }
@@ -38,9 +38,5 @@ void Player::add_points(const int &points)
 
 bool Player::has_won()
 {
-    if (points__ == 50){
-        return true;
-    } else{
-        return false;
-    }
+    return points__ == 50;
 }
