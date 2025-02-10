@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 #include <vector>
 #include <algorithm>
+#include <map>
 
 using namespace std;
 
@@ -43,22 +44,20 @@ void find_same(vector <Student*>course1, vector <Student*> course2){
 
 void find_identical(vector <Student *> Prog){
 
-    int sames = 0;
+    map<string, int> student_count;
 
-    for(size_t i=0; i<Prog.size(); ++i){
-        if (Prog[i]==nullptr){
-            continue;
+    // Lasketaan kuinka monta kertaa kukin opiskelija esiintyy
+    for (Student* student : Prog) {
+        if (student != nullptr) {
+            string key = student->name_ + " --- " + student->birth_day_;
+            student_count[key]++;
         }
-        for (size_t j = 0; j<Prog.size(); ++j){
-            if (Prog[j]==nullptr){
-                continue;
-            }
-            if (Prog[i]->name_ == Prog[j]->name_ and Prog[i]->birth_day_ == Prog[j]->birth_day_){
-                sames += 1;
-                if (sames <= 1){
-                    cout <<  "* Identical students in a course: " << Prog[i]->name_ << " --- " << Prog[i]->birth_day_ << endl;
-                }
-            }
+    }
+
+    // Tulostetaan vain ne, jotka esiintyvät useammin kuin kerran
+    for (const auto& entry : student_count) {
+        if (entry.second > 1) {
+            cout << "* Identical students in a course: " << entry.first << endl;
         }
     }
 }
