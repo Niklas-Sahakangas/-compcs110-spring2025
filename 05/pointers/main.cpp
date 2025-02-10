@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -24,6 +25,55 @@ void print(Student* student, const string& pre_text = "")
 }
 
 // TODO: Write the new functions here
+
+
+void find_same(vector <Student*>course1, vector <Student*> course2){
+    for (auto student1 : course1) {
+        if (student1==nullptr){
+            continue;
+        }
+        for (auto student2 : course2) {
+            if (student1 == student2) {
+                cout << "* Same student in two courses: " << student1->name_ << " --- " << student1->birth_day_ << std::endl;
+            }
+        }
+    }
+}
+
+
+void find_identical(vector <Student *> Prog){
+
+    int sames = 0;
+
+    for(size_t i=0; i<Prog.size(); ++i){
+        if (Prog[i]==nullptr){
+            continue;
+        }
+        for (size_t j = 0; j<Prog.size(); ++j){
+            if (Prog[i]->name_ == Prog[j]->name_ and Prog[i]->birth_day_ == Prog[j]->birth_day_){
+                sames += 1;
+                if (sames <= 1){
+                    cout <<  "* Identical students in a course: " << Prog[i]->name_ << " --- " << Prog[i]->birth_day_ << endl;
+                }
+            }
+        }
+    }
+}
+
+Student* find_first_occurrence(string name, string day, vector<Student*>& prog){
+
+
+    for (Student* student: prog){
+        if (student==nullptr){
+            continue;
+        }
+        if (student->name_ == name and student->birth_day_ == day){
+            return student;
+        }
+    }
+    return nullptr;
+}
+
 
 // Don't remove! Needed for tests.
 #ifndef POINTERS_TEST
