@@ -50,6 +50,9 @@ void find_identical(vector <Student *> Prog){
             continue;
         }
         for (size_t j = 0; j<Prog.size(); ++j){
+            if (Prog[j]==nullptr){
+                continue;
+            }
             if (Prog[i]->name_ == Prog[j]->name_ and Prog[i]->birth_day_ == Prog[j]->birth_day_){
                 sames += 1;
                 if (sames <= 1){
