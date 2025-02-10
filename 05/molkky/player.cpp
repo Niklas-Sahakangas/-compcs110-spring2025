@@ -12,7 +12,7 @@ Player::~Player()
 
 }
 
-string Player::get_name()
+string Player::get_name() const
 {
     return competitior__;
 }
@@ -29,14 +29,11 @@ void Player::add_points(const int &points)
     if (points__ > 50){
         cout << competitior__ <<" gets penalty points!" << endl;
         points__ = 25;
-        return;
-    }
-    else{
-        return;
+
     }
 }
 
-bool Player::has_won()
+bool Player::has_won() const
 {
     return points__ == 50;
 }

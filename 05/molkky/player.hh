@@ -10,10 +10,10 @@ public:
     Player(const string& competitior);
     ~Player();
 
-    string get_name();
+    string get_name() const;
     int get_points();
     void add_points(const int& points);
-    bool has_won();
+    bool has_won() const;
 
     
     

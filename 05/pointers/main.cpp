@@ -45,6 +45,7 @@ void find_same(vector <Student*>course1, vector <Student*> course2){
 void find_identical(vector <Student *> Prog){
 
     map<string, int> student_count;
+    bool found = false;
 
     // Lasketaan kuinka monta kertaa kukin opiskelija esiintyy
     for (Student* student : Prog) {
@@ -58,9 +59,7 @@ void find_identical(vector <Student *> Prog){
     for (const auto& entry : student_count) {
         if (entry.second > 1) {
             cout << "* Identical students in a course: " << entry.first << endl;
-        }
-        else{
-            return;
+            found = true;
         }
     }
 }
