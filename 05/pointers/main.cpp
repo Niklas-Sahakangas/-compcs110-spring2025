@@ -59,7 +59,7 @@ void find_identical(vector <Student *> Prog){
     for (const auto& entry : student_count) {
         if (entry.second > 1) {
             cout << "* Identical students in a course: " << entry.first << endl;
-            found = true;
+
         }
     }
 }
