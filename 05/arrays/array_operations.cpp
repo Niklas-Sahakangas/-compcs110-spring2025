@@ -17,7 +17,6 @@ int greatest_v1(int *itemptr, int size)
 int greatest_v2(int *itemptr, int *endptr)
 {
     int greatest = *itemptr;
-    ++greatest;
 
     while (itemptr < endptr) {
         if (*itemptr > greatest){
