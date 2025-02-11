@@ -45,23 +45,20 @@ void find_same(vector <Student*>course1, vector <Student*> course2){
 void find_identical(vector <Student *> Prog){
 
     map<string, int> student_count;
-    bool found = false;
+
 
     // Lasketaan kuinka monta kertaa kukin opiskelija esiintyy
-    for (Student* student : Prog) {
-        if (student != nullptr) {
-            string key = student->name_ + " --- " + student->birth_day_;
-            student_count[key]++;
+    for (size_t i=0; i < Prog.size(); ++i) {
+        if (not Prog[i]) continue;
+        for (size_t j = i + 1; j < Prog.size(); ++j){
+            if(not Prog[j]) continue;
+
+            if (Prog[i] != Prog[j] and Prog[j]->name_ == Prog[i]->name_ and Prog[j]->birth_day_==Prog[i]->birth_day_){
+                print(Prog[i], "* Identical students in a course: ");
+            }
         }
     }
 
-    // Tulostetaan vain ne, jotka esiintyvät useammin kuin kerran
-    for (const auto& entry : student_count) {
-        if (entry.second > 1) {
-            cout << "* Identical students in a course: " << entry.first << endl;
-
-        }
-    }
 }
 
 Student* find_first_occurrence(string name, string day, vector<Student*>& prog){
