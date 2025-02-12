@@ -97,6 +97,25 @@ bool is_valid_phone_number(const string number) {
     return true;
 }
 
+bool write_data(const string file_name, const map <string, shared_ptr<Student>>& student){
+
+    ofstream file_object(file_name);
+    if (not file_object){
+        return false;
+    }
+
+    for (auto& pair : student){
+        file_object << pair.second->student_number << ";";
+        file_object << pair.second->user_id << ";";
+        file_object << pair.second->name << ";";
+        file_object << pair.second->phone_number << ";";
+        file_object << pair.second->email << ";";
+        file_object << pair.second->skype << endl;
+    }
+    return true;
+}
+
+
 // Main function: reads user-given commands and makes actions
 // specific for each command
 int main() {
@@ -152,7 +171,30 @@ int main() {
                 cout << "Erroneous parameters!" << endl << HELP_TEXT;
                 continue;
             }
-            // TODO: Add functionality here
+
+            string id = parts.at(1);
+
+            if (student_numbers.find(id) == student_numbers.end()){
+                    cout << "There is no student with the given number!"
+                    << endl << endl;
+                    continue;
+               }
+            else{
+               string new_phone_number = "";
+               cout << "Enter a new phone number: ";
+               getline(cin, new_phone_number);
+               cout << endl;
+
+              if( is_valid_phone_number(new_phone_number)){
+
+                  student_numbers.at(id)->phone_number = new_phone_number;
+
+                  write_data(file_name, student_numbers);
+              }
+
+
+        }
+
 
 
         // Quitting
