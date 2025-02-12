@@ -189,10 +189,8 @@ int main() {
 
                   student_numbers.at(id)->phone_number = new_phone_number;
 
-                  write_data(file_name, student_numbers);
+                  write_data(file_name, user_ids);
               }
-
-
         }
 
 
