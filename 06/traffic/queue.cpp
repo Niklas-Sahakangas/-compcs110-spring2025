@@ -53,7 +53,7 @@ void Queue::print() const
         if (first_ == nullptr){
             cout << "No vehicles waiting in traffic lights" << endl;
         }else{
-        cout << " Vehicle(s) ";
+        cout << "Vehicle(s)";
         shared_ptr<const Vehicle> ptr = first_;
         for (unsigned int i = 0;i < cycle_ and ptr != nullptr; ++i) {
             std::cout << " " << ptr->reg_num;
@@ -67,7 +67,7 @@ void Queue::print() const
         if (first_ == nullptr){
             cout << "No vehicles waiting in traffic lights"<< endl;
         } else{
-            cout << " Vehicle(s) ";
+            cout << "Vehicle(s)";
             shared_ptr<const Vehicle> ptr = first_;
             while (ptr != nullptr) {
                 cout << " " << ptr->reg_num;
