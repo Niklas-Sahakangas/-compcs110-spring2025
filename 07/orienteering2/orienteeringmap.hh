@@ -16,6 +16,7 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -73,10 +74,15 @@ private:
     int width_;
     int height_;
 
-    map point_{
-        std::string name_;
-        vector <int> new_point_cordinate_;
+    struct Point {
+        int x, y;
+        int height;
+        char marker;
     };
+
+    map<std::string, Point> points_;
+
+
 };
 
 #endif // ORIENTEERINGMAP_HH
