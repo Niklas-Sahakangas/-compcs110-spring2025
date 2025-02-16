@@ -14,7 +14,10 @@
 #ifndef ORIENTEERINGMAP_HH
 #define ORIENTEERINGMAP_HH
 
+#include <map>
 #include <string>
+
+using namespace std;
 
 class OrienteeringMap
 {
@@ -67,6 +70,13 @@ private:
     // At least you need a datastructure for points or routes or for both,
     // containing Point* or Route* objects (use smart pointers).
     // Good candidates for such structures are STL maps or vectors.
+    int width_;
+    int height_;
+
+    map point_{
+        std::string name_;
+        vector <int> new_point_cordinate_;
+    };
 };
 
 #endif // ORIENTEERINGMAP_HH
