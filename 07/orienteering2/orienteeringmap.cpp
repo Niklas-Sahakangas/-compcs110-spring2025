@@ -1,6 +1,7 @@
 #include "orienteeringmap.hh"
 #include <iostream>
 #include <string>
+#include <route.hh>
 
 using namespace std;
 
@@ -44,6 +45,18 @@ void OrienteeringMap::add_point(std::string name, int x, int y, int height, char
 
 bool OrienteeringMap::connect_route(std::string from, std::string to, std::string route_name)
 {
+    if(points_.find(from)==points_.end() or points_.find(to)==points_.end()){
+        return false;
+    }
+    if (routes_.find(route_name) == routes_.end()) {
+            routes_[route_name] = new Route(route_name); // Luo uuden reitin
+        }
+
+        // Lisätään rastit reittiin
+        routes_[route_name]->add_point(points_[from]); // Lisää lähtörastin
+        routes_[route_name]->add_point(points_[to]);   // Lisää kohderastin
+
+        return true;
 
 }
 

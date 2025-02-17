@@ -2,10 +2,37 @@
 #define ROUTE_HH
 
 
-class Route
-{
-public:
-    Route();
+#include <vector>
+#include <string>
+#include <memory>
+
+using namespace std;
+
+struct Point {
+    int x, y;
+    int height;
+    char marker;
 };
 
+class Route {
+public:
+    Route(const string name);
+    ~Route();
+
+    string get_name() const;
+
+    void add_point(shared_ptr<Point> point);
+
+    vector<shared_ptr<Point>>get_points() const;
+
+    // Laskee reitin pituuden
+    double calculate_length() const;
+
+    // Laskee suurimman nousun reitillä
+    int calculate_greatest_rise() const;
+
+private:
+    string name_; // Reitin nimi
+    vector<shared_ptr<Point>> points_;
+};
 #endif // ROUTE_HH

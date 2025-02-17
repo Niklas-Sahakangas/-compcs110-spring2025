@@ -13,6 +13,7 @@
 
 #ifndef ORIENTEERINGMAP_HH
 #define ORIENTEERINGMAP_HH
+#include "route.hh"
 
 #include <map>
 #include <string>
@@ -80,7 +81,8 @@ private:
         char marker;
     };
 
-    map<std::string, Point> points_;
+    map<string, Point> points_;
+    map<string, Route*> routes_;
 
 
 };
