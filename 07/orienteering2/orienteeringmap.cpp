@@ -1,7 +1,7 @@
 #include "orienteeringmap.hh"
 #include <iostream>
 #include <string>
-#include <route.hh>
+#include <memory>
 
 using namespace std;
 
@@ -24,6 +24,7 @@ void OrienteeringMap::set_map_size(int width, int height)
     height_=height;
 }
 
+
 void OrienteeringMap::add_point(std::string name, int x, int y, int height, char marker)
 {
     // Tarkastetaan onko piste varattu
@@ -43,6 +44,7 @@ void OrienteeringMap::add_point(std::string name, int x, int y, int height, char
     }
 }
 
+
 bool OrienteeringMap::connect_route(std::string from, std::string to, std::string route_name)
 {
     if(points_.find(from)==points_.end() or points_.find(to)==points_.end()){
@@ -60,25 +62,88 @@ bool OrienteeringMap::connect_route(std::string from, std::string to, std::strin
 
 }
 
+
 void OrienteeringMap::print_map() const
 {
+    int x = 0;
+
+    // Tehdään while-loop, joka tulostaa kartan ylärivin
+    while (x < width_) {
+        if ((x=0)){
+            cout << " ";
+        }else{
+           cout << x << " ";
+        }
+        ++x;
+    }
+
+    // Tulostaa tietyn rivin numeron
+    for(int vertical = 1;vertical<height_; ++vertical){
+        if (vertical < 10) {
+            cout << vertical << "  ";
+        } else {
+            cout << vertical << " ";
+        }
+        // Tulostaa tietyn rivin sisällön
+        for (int horizontal = 1; horizontal < width_; ++horizontal){
+            for (const auto &examined_point:points_){
+                if (examined_point.second.x== horizontal and
+                    examined_point.second.y== vertical){
+                    cout << examined_point.second.marker;
+                }
+                else{
+                    cout << ". ";
+                }
+            }
+        }
+
+
+
+    }
 
 }
+
 
 void OrienteeringMap::print_routes() const
 {
-
+    if(routes_.size() != 0){
+        cout << "Routes:" << endl;
+        for(auto exact_route : routes_){
+            cout << &exact_route;
+        }
+    }
 }
+
 
 void OrienteeringMap::print_points() const
 {
-
+    if (points_.size() != 0){
+        cout << "Points:" << endl;
+        for (auto exact_point : points_){
+            cout << " - " << &exact_point << " : " << exact_point.second.marker << endl;
+        }
+    }
 }
+
 
 void OrienteeringMap::print_route(const std::string &name) const
 {
+    if(name.size() != 1){
+        cout <<  "Error: Wrong amount of parameters" << endl;
+        return;
+    }
+    if(routes_.find(name)==routes_.end()){
+        cout << "Error: Route named " << name <<" can't be found" << endl;
+        return;
+    }
 
+    cout << "Route " << name << endl;
+
+    while () {
+
+    }
 }
+
 
 void OrienteeringMap::route_length(const std::string &name) const
 {
