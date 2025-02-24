@@ -21,7 +21,7 @@ public:
 
     string get_name() const;
 
-    void add_point(shared_ptr<Point> point);
+    void add_points(shared_ptr<Point> point);
 
     vector<shared_ptr<Point>>get_points() const;
 

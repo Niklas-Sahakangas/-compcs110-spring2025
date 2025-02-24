@@ -75,14 +75,9 @@ private:
     int width_;
     int height_;
 
-    struct Point {
-        int x, y;
-        int height;
-        char marker;
-    };
 
     map<string, Point> points_;
-    map<string, Route*> routes_;
+    map<string, shared_ptr<Route>> routes_;
 
 
 };

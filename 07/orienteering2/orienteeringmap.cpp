@@ -16,8 +16,8 @@ OrienteeringMap::~OrienteeringMap()
 }
 
 
-// Funktiossa asetetaan kartalle leveys ja korkeus.
-// param: int width ja int int height
+/* Funktiossa asetetaan kartalle leveys ja korkeus.
+ * param: int width ja int int height*/
 void OrienteeringMap::set_map_size(int width, int height)
 {
     width_=width;
@@ -25,6 +25,10 @@ void OrienteeringMap::set_map_size(int width, int height)
 }
 
 
+/* Funktiossa lisätään piste tietorakenteeseen points_, jos
+ * se täyttää ehdot.
+ * param: string name int x, int y, int height, char mark
+ */
 void OrienteeringMap::add_point(std::string name, int x, int y, int height, char marker)
 {
     // Tarkastetaan onko piste varattu
@@ -51,30 +55,36 @@ bool OrienteeringMap::connect_route(std::string from, std::string to, std::strin
         return false;
     }
     if (routes_.find(route_name) == routes_.end()) {
-            routes_[route_name] = new Route(route_name); // Luo uuden reitin
+            routes_[route_name] = make_shared<Route>(route_name); // Luo uuden reitin
         }
 
-        // Lisätään rastit reittiin
-        routes_[route_name]->add_point(points_[from]); // Lisää lähtörastin
-        routes_[route_name]->add_point(points_[to]);   // Lisää kohderastin
+    // Muutetaan shared ptr muotoon
+    auto from_point = make_shared<Point>(points_.at(from));
+    auto to_point = make_shared<Point>(points_.at(to));
 
-        return true;
+    // Lisätään rastit reittiin
+    routes_[route_name]->add_points(from_point); // Lisää lähtörastin
+    routes_[route_name]->add_points(to_point);   // Lisää kohderastin
+
+    return true;
 
 }
 
 
 void OrienteeringMap::print_map() const
 {
-    int x = 0;
+    int x = 1;
 
     // Tehdään while-loop, joka tulostaa kartan ylärivin
-    while (x < width_) {
+    while (x <= width_) {
         if ((x=0)){
             cout << " ";
+            ++x;
         }else{
            cout << x << " ";
+           ++x;
         }
-        ++x;
+
     }
 
     // Tulostaa tietyn rivin numeron
@@ -96,20 +106,16 @@ void OrienteeringMap::print_map() const
                 }
             }
         }
-
-
-
     }
-
 }
 
 
 void OrienteeringMap::print_routes() const
 {
-    if(routes_.size() != 0){
+    if(!routes_.empty()){
         cout << "Routes:" << endl;
-        for(auto exact_route : routes_){
-            cout << &exact_route;
+        for(const auto &exact_route : routes_){
+            cout << exact_route.first << endl;
         }
     }
 }
@@ -119,8 +125,8 @@ void OrienteeringMap::print_points() const
 {
     if (points_.size() != 0){
         cout << "Points:" << endl;
-        for (auto exact_point : points_){
-            cout << " - " << &exact_point << " : " << exact_point.second.marker << endl;
+        for (const auto &exact_point : points_){
+            cout << " - " << exact_point.first << " : " << exact_point.second.marker << endl;
         }
     }
 }
@@ -128,7 +134,7 @@ void OrienteeringMap::print_points() const
 
 void OrienteeringMap::print_route(const std::string &name) const
 {
-    if(name.size() != 1){
+    if(name.length() != 1){
         cout <<  "Error: Wrong amount of parameters" << endl;
         return;
     }
@@ -138,19 +144,19 @@ void OrienteeringMap::print_route(const std::string &name) const
     }
 
     cout << "Route " << name << endl;
-
-    while () {
-
-    }
 }
 
 
 void OrienteeringMap::route_length(const std::string &name) const
 {
-
+    if (routes_.find(name)!=routes_.end()){
+        cout << routes_.at(name)->calculate_length() << endl;
+    }else{
+        return;
+    }
 }
 
 void OrienteeringMap::greatest_rise(const std::string &point_name) const
 {
-
+    return;
 }
