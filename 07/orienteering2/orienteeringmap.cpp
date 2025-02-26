@@ -33,18 +33,18 @@ void OrienteeringMap::add_point(std::string name, int x, int y, int height, char
 {
     // Tarkastetaan onko piste varattu
     for (const auto &pair : points_) {
-                const Point &same_point = pair.second;
-                if (same_point.x == x and same_point.y == y) {
-                    return;
-                }
-            }
+        const Point &same_point = *pair.second;
+        if (same_point.x == x and same_point.y == y) {
+            return;
+        }
+    }
 
     // Tarkastetaan onko piste pelialueella
     if (x < 0 or x>width_ or y<0 or y>height_){
         return;
     }
     else{
-        points_[name] = {x, y, height, marker};
+        points_[name] = make_shared<Point>(x, y, height, marker);
     }
 }
 
@@ -58,13 +58,18 @@ bool OrienteeringMap::connect_route(std::string from, std::string to, std::strin
             routes_[route_name] = make_shared<Route>(route_name); // Luo uuden reitin
         }
 
-    // Muutetaan shared ptr muotoon
-    auto from_point = make_shared<Point>(points_.at(from));
-    auto to_point = make_shared<Point>(points_.at(to));
+    auto points = routes_[route_name]->get_points();
+
+    // Tarkastetaan duplikaatit
+    if (!points.empty() and points.back()->x == points_[from]->x
+            and points.back()->y == points_[from]->y) {
+        routes_[route_name]->add_points(points_[to]);
+        return true;
+    }
 
     // Lisätään rastit reittiin
-    routes_[route_name]->add_points(from_point); // Lisää lähtörastin
-    routes_[route_name]->add_points(to_point);   // Lisää kohderastin
+    routes_[route_name]->add_points(points_[from]); // Lisää lähtörastin
+    routes_[route_name]->add_points(points_[to]);   // Lisää kohderastin
 
     return true;
 
@@ -97,9 +102,9 @@ void OrienteeringMap::print_map() const
         // Tulostaa tietyn rivin sisällön
         for (int horizontal = 1; horizontal < width_; ++horizontal){
             for (const auto &examined_point:points_){
-                if (examined_point.second.x== horizontal and
-                    examined_point.second.y== vertical){
-                    cout << examined_point.second.marker;
+                if (examined_point.second->x== horizontal and
+                    examined_point.second->y== vertical){
+                    cout << examined_point.second->marker;
                 }
                 else{
                     cout << ". ";
@@ -126,24 +131,48 @@ void OrienteeringMap::print_points() const
     if (points_.size() != 0){
         cout << "Points:" << endl;
         for (const auto &exact_point : points_){
-            cout << " - " << exact_point.first << " : " << exact_point.second.marker << endl;
+            cout << " - " << exact_point.first << " : " << exact_point.second->marker << endl;
         }
     }
 }
 
-
+/* Funktiossa tulostetaan tietyn etsityn reitin pisteet nuolella
+ * eroitettuna.
+ * param: string name (etsityn reitin nimi)
+*/
 void OrienteeringMap::print_route(const std::string &name) const
 {
-    if(name.length() != 1){
+    // Tarkastetetaan syötteen määrä
+    if(name.empty()){
         cout <<  "Error: Wrong amount of parameters" << endl;
         return;
     }
-    if(routes_.find(name)==routes_.end()){
-        cout << "Error: Route named " << name <<" can't be found" << endl;
+    // Tarkistetaan, onko reitti olemassa
+    if (routes_.find(name) == routes_.end()) {
+        cout << "Error: Route named " << name << " can't be found" << endl;
         return;
     }
 
-    cout << "Route " << name << endl;
+    cout << "Route " << name << ":" << endl;
+
+    const auto& points = routes_.at(name)->get_points();
+
+    // Tulostetaan pisteet oikeassa järjestyksessä
+    for (size_t i = 0; i < points.size(); ++i) {
+        string point_name;
+        for (const auto& pair : points_) {
+            if (pair.second == points[i]) {
+                point_name = pair.first;
+            }
+        }
+
+        // Tulostetaan nuoli ensimmäisen jälkeen
+        if (i > 0) {
+            cout << " -> ";
+        }
+
+        cout << point_name << endl;
+    }
 }
 
 
@@ -158,5 +187,5 @@ void OrienteeringMap::route_length(const std::string &name) const
 
 void OrienteeringMap::greatest_rise(const std::string &point_name) const
 {
-    return;
+
 }

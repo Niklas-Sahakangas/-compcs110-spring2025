@@ -76,7 +76,7 @@ private:
     int height_;
 
 
-    map<string, Point> points_;
+    map<string, shared_ptr<Point>> points_;
     map<string, shared_ptr<Route>> routes_;
 
 

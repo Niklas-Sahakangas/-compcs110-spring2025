@@ -12,6 +12,8 @@ struct Point {
     int x, y;
     int height;
     char marker;
+    Point(int x, int y, int height, char marker)
+        : x(x), y(y), height(height), marker(marker) {}
 };
 
 class Route {
@@ -23,7 +25,7 @@ public:
 
     void add_points(shared_ptr<Point> point);
 
-    vector<shared_ptr<Point>>get_points() const;
+    vector<shared_ptr<Point>>get_points();
 
     // Laskee reitin pituuden
     double calculate_length() const;

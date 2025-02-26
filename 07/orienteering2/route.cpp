@@ -21,7 +21,7 @@ void Route::add_points(shared_ptr<Point> point)
     points_.push_back(point);
 }
 
-vector<shared_ptr<Point> > Route::get_points() const
+vector<shared_ptr<Point> > Route::get_points()
 {
     return points_;
 }
