@@ -30,9 +30,6 @@ public:
     // Laskee reitin pituuden
     double calculate_length() const;
 
-    // Laskee suurimman nousun reitillä
-    int calculate_greatest_rise() const;
-
 private:
     string name_; // Reitin nimi
     vector<shared_ptr<Point>> points_;

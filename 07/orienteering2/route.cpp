@@ -40,7 +40,3 @@ double Route::calculate_length() const
     return length;
 }
 
-int Route::calculate_greatest_rise() const
-{
-
-}
