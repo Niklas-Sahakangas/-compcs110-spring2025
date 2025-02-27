@@ -1,3 +1,23 @@
+/* orienteeringmap.cpp
+ *
+ * Kuvaus:
+ *      Luokka orienteeringmap tarkastelee annetun syötetiedoston perusteella
+ * suunnistuskartan hallintaan ja analysointiin. Luokan avulla voidaan tallettaa
+ * kartalla olevia pisteitä ja reittejä ja suorittaa reittien pituuksien ja korkeuksien
+ * laskentaa.
+ *      Tiedostosta löytyvät tiedot tallennetaan map rakenteeseen, jossa hyötykuormana
+ *  käytetään shared_ptr operaattoria. Tämän jälkeen käyttäjä voi syötteen mukaan tehdä
+ *  routes, route, points, lenght ja rise operaatioita.
+ *
+ *  Ohjelman kirjoittaja:
+ *  Nimi: Niklas Sahakangas
+ *  Opiskelijanumero:
+ *  Käyttäjätunnus: sknisa
+ *  E-Mail: niklas.sahakangas@tuni.fi
+ *
+ *  Huomioita:
+ *  Syöte pitää olla täsmälleen oikein
+ */
 #include "orienteeringmap.hh"
 #include <iostream>
 #include <string>
@@ -49,7 +69,11 @@ void OrienteeringMap::add_point(std::string name, int x, int y, int height, char
     }
 }
 
-
+/* Funktiossa yhdistetään pisteet reiteiksi annetun syötteen mukaisesti ja tarkastetaan
+ * onko samoja reittejä, jolloin lisätään piste vain olemassa olevaan reittiin.
+ * param: string from, string to, string route_name
+ * return: true (jos voidaan yhdistää), false(jos yhdistäminen epäonnistuu)
+ */
 bool OrienteeringMap::connect_route(std::string from, std::string to, std::string route_name)
 {
     if(points_.find(from)==points_.end() or points_.find(to)==points_.end()){
@@ -77,6 +101,9 @@ bool OrienteeringMap::connect_route(std::string from, std::string to, std::strin
 }
 
 
+/* Funktiossa tulostetaan kartta tallennetun tiedon width_ ja height_
+ * mukaan.
+ */
 void OrienteeringMap::print_map() const
 {
     // Tehdään for-silmukka, joka tulostaa kartan ylärivin
@@ -118,6 +145,9 @@ void OrienteeringMap::print_map() const
 }
 
 
+/* Funktio tulostaa kaikki tietorakenteeseen tallennetut reitit
+ * for-silmukalla.
+ */
 void OrienteeringMap::print_routes() const
 {
     if(!routes_.empty()){
@@ -129,6 +159,9 @@ void OrienteeringMap::print_routes() const
 }
 
 
+/*Funktio tulostaa kaikki tietorakenteeseen tallennetut pisteet
+ * for-silmukalla muodossa nimi:tunnus.
+ */
 void OrienteeringMap::print_points() const
 {
     if (points_.size() != 0){
@@ -138,6 +171,7 @@ void OrienteeringMap::print_points() const
         }
     }
 }
+
 
 /* Funktiossa tulostetaan tietyn etsityn reitin pisteet nuolella
  * eroitettuna.
@@ -177,6 +211,10 @@ void OrienteeringMap::print_route(const std::string &name) const
 }
 
 
+/* Funktio laskee calculate_length metodin avulla reitin pituuden ja
+ * tulostaa sen kahden desimaalin tarkkuudella.
+ * param: string name
+ */
 void OrienteeringMap::route_length(const std::string &name) const
 {
     // Tarkastetetaan syötteen määrä
@@ -193,6 +231,12 @@ void OrienteeringMap::route_length(const std::string &name) const
     }
 }
 
+
+/*Funktio etsii tiedon tietyn pisteen jälkeisestä suurimmasta noususta
+ * ja laskee sen suuruuden ja tulostaa tiedon käyttäjälle. Funktio myös
+ * tulostaa tiedon, jos nousua ei ole pisteen jälkeen.
+ * param: string point_name
+ */
 void OrienteeringMap::greatest_rise(const std::string &point_name) const
 {
     if (points_.find(point_name) == points_.end()) {
@@ -205,29 +249,35 @@ void OrienteeringMap::greatest_rise(const std::string &point_name) const
 
     const auto start = points_.at(point_name);
 
+    // Käydään läpi kaikki reitit
     for (const auto &route_pair : routes_){
 
         const auto& route = route_pair.second; // Reitin osoitin
         const auto& points = route->get_points(); // Reitin pisteet
 
+        // Tarkastetaan onko etsitty piste reitillä.
         for(size_t i = 0; i < points.size(); ++i){
 
             if (points[i]->x == points_.at(point_name)->x and
                 points[i]->y == points_.at(point_name)->y and
                 i < points.size() - 1){
+
                 int current_rise = 0;
                 for (size_t x = i; x < points.size() - 1; ++x) {
                     if (points[x+1]->height > points[x]->height) {
                         current_rise += points[x+1]->height - points[x]->height;
                     }
+                    // Lopetetaan, jos reitti alkaa laskea.
                     else {
                         break;
                     }
                 }
+                // Tallennetaan uudet tiedot, jos suurempi
                 if (current_rise > max_rise) {
                     max_rise = current_rise;
                     best_routes.clear();
                     best_routes.push_back(route->get_name());
+                 // Lisätään vain reitti, jos sama
                 } else if (current_rise == max_rise) {
                     best_routes.push_back(route->get_name());
                 }
