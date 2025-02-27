@@ -83,8 +83,10 @@ void OrienteeringMap::print_map() const
     for (int x = 0; x <= width_ ; ++x) {
         if (x==0){
             cout << "  ";
-        }else{
+        }else if (x < 10){
            cout << "  "<< x ;
+        }else{
+            cout << " " << x;
         }
 
     }
@@ -199,12 +201,10 @@ void OrienteeringMap::greatest_rise(const std::string &point_name) const
     }
 
     int max_rise = 0;
-    vector <string> route_name;
+    vector<string> best_routes; // Tallennetaan reitit, joilla on suurin nousu
+
     const auto start = points_.at(point_name);
-    if (points_.find(point_name) == points_.end()) {
-        cout << "Error: Point named " << point_name << " can't be found" << endl;
-        return;
-    }
+
     for (const auto &route_pair : routes_){
 
         const auto& route = route_pair.second; // Reitin osoitin
@@ -215,21 +215,21 @@ void OrienteeringMap::greatest_rise(const std::string &point_name) const
             if (points[i]->x == points_.at(point_name)->x and
                 points[i]->y == points_.at(point_name)->y and
                 i < points.size() - 1){
-                route_name.push_back(route->get_name());
-                if (points[i]->height >= points[i+1]->height){
-                    cout << "No route rises after point " << start;
-                    return;
+                int current_rise = 0;
+                for (size_t x = i; x < points.size() - 1; ++x) {
+                    if (points[x+1]->height > points[x]->height) {
+                        current_rise += points[x+1]->height - points[x]->height;
+                    }
+                    else {
+                        break;
+                    }
                 }
-                else{
-                    int current_rise = 0;
-                    for (size_t x = i; x < points.size() - 1; ++x) {
-                        if (points[x+1]->height > points[x]->height) {
-                            current_rise += points[x+1]->height - points[x]->height;
-                        }
-                    }
-                    if (current_rise > max_rise) {
-                        max_rise = current_rise;
-                    }
+                if (current_rise > max_rise) {
+                    max_rise = current_rise;
+                    best_routes.clear();
+                    best_routes.push_back(route->get_name());
+                } else if (current_rise == max_rise) {
+                    best_routes.push_back(route->get_name());
                 }
             }
         }
@@ -237,7 +237,13 @@ void OrienteeringMap::greatest_rise(const std::string &point_name) const
     if (max_rise > 0){
         cout << "Greatest rise after point "<< point_name << ", ";
         cout << max_rise << " meters, is on route(s):" << endl;
-        cout << "- " << route_name.at(0) << endl;
+        for (const auto& route : best_routes) {
+            cout << "- " << route << endl;
+        }
+        return;
+    }
+    else{
+        cout << "No route rises after point " << point_name << endl;
         return;
     }
 }
