@@ -84,7 +84,7 @@ void OrienteeringMap::print_map() const
         if (x==0){
             cout << "  ";
         }else{
-           cout << " "<< x ;
+           cout << "  "<< x ;
         }
 
     }
@@ -154,8 +154,6 @@ void OrienteeringMap::print_route(const std::string &name) const
         return;
     }
 
-    cout << "Route " << name << ":" << endl;
-
     const auto& points = routes_.at(name)->get_points();
 
     // Tulostetaan pisteet oikeassa järjestyksessä
@@ -188,13 +186,14 @@ void OrienteeringMap::route_length(const std::string &name) const
         cout << setprecision(2)<< "Route " << name << " length was ";
         cout << routes_.at(name)->calculate_length() << endl;
     }else{
+        cout << "Error: Route named "<< name <<" can't be found" << endl;
         return;
     }
 }
 
 void OrienteeringMap::greatest_rise(const std::string &point_name) const
 {
-    if (routes_.find(point_name) == routes_.end()) {
+    if (points_.find(point_name) == points_.end()) {
         cout << "Error: Point named " << point_name << " can't be found" << endl;
         return;
     }
@@ -202,7 +201,10 @@ void OrienteeringMap::greatest_rise(const std::string &point_name) const
     int max_rise = 0;
     vector <string> route_name;
     const auto start = points_.at(point_name);
-
+    if (points_.find(point_name) == points_.end()) {
+        cout << "Error: Point named " << point_name << " can't be found" << endl;
+        return;
+    }
     for (const auto &route_pair : routes_){
 
         const auto& route = route_pair.second; // Reitin osoitin
